@@ -7,7 +7,7 @@ import { consoleTags } from '../config/console'
 import { agencyTags } from '../config/agency'
 import { homeTags, pricingTags, modelsTags } from '../config/seo_pages'
 import { publicDirPlugin } from './theme/middleware'
-import { baiduHead, umamiHead } from './analytics_snippets'
+import { baiduHead, toutiaoHead, umamiHead } from './analytics_snippets'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
@@ -235,6 +235,7 @@ export default defineConfig({
     // 流量统计：Umami 出行为与转化事件，百度统计是国内口径参照（详见 .vitepress/analytics_snippets.ts）
     ...umamiHead(),
     ...baiduHead(),
+    ...toutiaoHead(),
   ],
   themeConfig: {
     // 页面外壳自带 logo、站名、导航、页内目录与声明，这里全部关掉默认外壳

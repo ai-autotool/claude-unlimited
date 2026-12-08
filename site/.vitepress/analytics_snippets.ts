@@ -19,6 +19,15 @@ const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID || '35bc9e45-604c-4641-920e-
 const baiduTongjiId = process.env.BAIDU_TONGJI_ID || 'b021c906d24a345face9f68d6dc8587e'
 
 /**
+ * 头条搜索「自动收录」token（公开标识，会进 HTML）。
+ * 来源：zhanzhang.toutiao.com → 自动收录 → 复制代码里 push.js? 后面那串。
+ * 页面访问时会 ping zhanzhang.toutiao.com/s.gif，加速抓取；留空则整段不注入。
+ */
+const toutiaoZzToken =
+  process.env.TOUTIAO_ZZ_TOKEN ||
+  '5028160b9fed613911c759a7a90b5312412d15426ad00e8c0c435be71df8e79452a259fa8af8d0a3af30a658f39ac3a6bc434964556b7d7129e9b750ed197d397efd7b0c6c715c1701396e1af40cec962b8d7c8c6655c9b00211740aa8a98e2e'
+
+/**
  * 事件桥：把 window.__cuTrack（theme/analytics.ts 挂的点击委托转出来的）同时送进 Umami 与百度。
  * 内联在 head 而不是等 Umami 脚本加载完再绑：即使 Umami 被拦截或加载超时，桥也不会因等待而抛错。
  */
@@ -52,6 +61,18 @@ export function baiduHead(): HeadConfig[] {
       'script',
       {},
       `var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?${baiduTongjiId}";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s)})();`,
+    ],
+  ]
+}
+
+/** 头条搜索自动收录：官方 push.js，访问页时把当前 URL 推给头条蜘蛛。失败静默，不挡首屏。 */
+export function toutiaoHead(): HeadConfig[] {
+  if (!toutiaoZzToken) return []
+  return [
+    [
+      'script',
+      {},
+      `(function(){var el=document.createElement("script");el.src="https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?${toutiaoZzToken}";el.id="ttzz";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(el,s)})(window);`,
     ],
   ]
 }
