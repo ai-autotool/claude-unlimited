@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "seo-audit": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "1fcd5ce59043593504eefc9c03033667891d663d8c7968fd5d7ced2d7f0d9e1b",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "seo-geo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "7555e558fcae234501c07ab81f2f1625c76be24e48037ca1753c9bf7357ca43e",
+      "skillPath": "skills/seo-geo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

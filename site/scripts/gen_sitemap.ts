@@ -7,6 +7,7 @@ import { join, relative, sep } from 'node:path'
 import { siteConfig } from '../config/site'
 import { knowledge } from '../config/knowledge'
 import { guidePages } from '../config/guide'
+import { pageDateOf } from '../config/page_dates'
 
 const dist = join(process.cwd(), '.vitepress', 'dist')
 if (!existsSync(dist)) {
@@ -43,10 +44,11 @@ const urls = walk(dist)
 
 /**
  * lastmod：爬虫靠它判断内容有没有变、要不要重抓。取值优先级：
- *  1) 知识库文章用 config/knowledge.ts 的 updated（不填则 date）——人工维护的编辑时间，稳定且语义准确；
- *  2) 教程场景页用 config/guide.ts 的 updated——正文在 TS 里，改一个字 mtime 就变，等于每次发版都宣称更新；
- *  3) 其余页面用 docs/ 下对应 md 源文件的修改时间。
- * 不能用 dist 里 html 的 mtime：那是本次构建时间，等于宣称每次发版全站都更新了，会稀释新建文章的信号。
+ *  1) 知识库文章用 config/knowledge.ts 的 updated（不填则 date）；
+ *  2) 教程场景页用 config/guide.ts 的 updated；
+ *  3) 其余页面用 config/page_dates.ts 的 modified（与 JSON-LD dateModified 同源）；
+ *  4) 未登记路由兜底用 docs/ 源文件 mtime。
+ * 不能用 dist 里 html 的 mtime：那是本次构建时间，等于宣称每次发版全站都更新了。
  */
 function lastmodFor(url: string): string | undefined {
   const route = url.slice(origin.length).replace(/^\//, '')
@@ -59,7 +61,8 @@ function lastmodFor(url: string): string | undefined {
     const g = guidePages.find((p) => p.scene === scene)
     if (g) return g.updated
   }
-  // 首页 -> docs/index.md；目录总览（guide / knowledge）-> docs/<dir>/index.md；其余 -> docs/<route>.md
+  const known = pageDateOf(route)
+  if (known) return known.modified
   const md = join(process.cwd(), 'docs', route === '' ? 'index.md' : existsSync(join(process.cwd(), 'docs', route, 'index.md')) ? route + '/index.md' : route + '.md')
   if (!existsSync(md)) return undefined
   return statSync(md).mtime.toISOString().slice(0, 10)

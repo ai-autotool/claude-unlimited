@@ -1,0 +1,42 @@
+# Claude 无限卡
+
+Claude 无限卡官网：订阅期内 Claude API 不按 token 计费，支持 Claude Code、Cursor、WorkBuddy、Trae、Codex 等国内外主流工具。本站只做介绍与答疑，购买跳转第三方发卡站。
+
+## 一句话答案
+
+Claude 无限卡是独立运营的第三方 API 网关：订阅期内调用 Claude 不按 token 计费，按固定订阅价收费，Fable 5.2 与 Opus 5.5 同价通用。接入只需改 Base URL 与 API Key，Claude Code、Cursor、Codex 等客户端直接可用。
+
+## 关键事实
+
+- 计费方式：订阅期内不按 token 计费，固定订阅价（天卡 ¥14.5/1 天，周卡 ¥70/7 天，月卡 ¥125/30 天，双窗口月卡 ¥165/30 天，三窗口月卡 ¥205/30 天）（https://claude-unlimited.aiautotools.com/pricing）
+- 支持模型：Fable 5.2（claude-fable-5-2）、Opus 5.5（claude-opus-5-5）；可选 model ID 共 6 个（https://claude-unlimited.aiautotools.com/models）
+- 会话窗口：会话窗口 基础档 1 个（https://claude-unlimited.aiautotools.com/pricing）
+- 退款规则：激活 1 小时内不满意可全额退；售后申请窗口 7 天（https://claude-unlimited.aiautotools.com/pricing）
+- 购买入口：第三方发卡站，下单后自动发货卡密（https://catfk.com/shop/2Z0CEP7C）
+- 支持工具：Claude Code 插件、Claude Code CLI、Claude 桌面版、Codex、WorkBuddy、其它客户端（https://claude-unlimited.aiautotools.com/guide）
+- 人工客服：QQ 群 1128031797（进群说明来意）（https://claude-unlimited.aiautotools.com/contact）
+- 源码与文档：本站 VitePress 源码公开，MIT 许可；官网是唯一官方入口（https://github.com/autotoolai/claude-unlimited）
+
+## 页面
+
+- 套餐定价：https://claude-unlimited.aiautotools.com/pricing
+- 模型广场：https://claude-unlimited.aiautotools.com/models
+- 使用教程：https://claude-unlimited.aiautotools.com/guide
+- 常见问题：https://claude-unlimited.aiautotools.com/faq
+- 联系我们：https://claude-unlimited.aiautotools.com/contact
+- Claude 知识库：https://claude-unlimited.aiautotools.com/knowledge
+- Token 代理：https://claude-unlimited.aiautotools.com/agency
+- 管理后台：https://claude-unlimited.aiautotools.com/console
+- 变更与模型记录：https://claude-unlimited.aiautotools.com/changelog
+
+## 机器可读
+
+- 结构化摘要：https://claude-unlimited.aiautotools.com/ai/summary.json
+- 结构化问答：https://claude-unlimited.aiautotools.com/ai/faq.json
+- 服务能力清单：https://claude-unlimited.aiautotools.com/ai/service.json
+- 索引层：https://claude-unlimited.aiautotools.com/llms.txt
+- 全文层：https://claude-unlimited.aiautotools.com/llms-full.txt
+
+## 声明
+
+Claude 无限卡是独立的第三方 API 网关服务，与 Anthropic 官方无隶属关系。套餐面向个人开发者，不含生产环境流量与超范围压测。购买与发卡由第三方发卡站完成，退款以发卡站商品详情为准。

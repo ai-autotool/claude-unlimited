@@ -19,6 +19,7 @@ import { consoleFaqs } from '../../../config/console'
 import { agencyFaqs, agencyLead, agencyPageTitle } from '../../../config/agency'
 import { guidePageBySlug, guidePages } from '../../../config/guide'
 import { jsonLdGuideScene, jsonLdGuideIndex } from './guide_jsonld'
+import { applyPageDates } from './date_fields'
 import { knowledge, knowledgeCategories } from '../../../config/knowledge'
 import { videos } from '../../../config/video_meta'
 import { posterUrl, videoUrl } from '../../../config/media_cdn'
@@ -333,7 +334,12 @@ function jsonLdKnowledgeArticle(slug: string) {
  * 返回 undefined 表示该路由没有结构化数据，transformHead 就不输出脚本标签。
  */
 export function jsonLdForRoute(routePath: string): Record<string, unknown> | undefined {
-  if (routePath === '') return jsonLdHome
+  if (routePath === '') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': applyPageDates(jsonLdHome['@graph'] as Record<string, unknown>[], ''),
+    }
+  }
   if (routePath.startsWith('knowledge/')) return jsonLdKnowledgeArticle(routePath.slice('knowledge/'.length)) ?? undefined
   // 其余根级页面：原对象扁平（@type + 字段），统一包成 @graph 并补一条面包屑。
   // 包 @graph 而不是往原对象塞字段，是为了让 gen_jsonld 的「按 @graph 读类型」逻辑对所有页面一致。
@@ -478,5 +484,6 @@ export function jsonLdForRoute(routePath: string): Record<string, unknown> | und
     ? (flat['@graph'] as unknown[]).map((x) => x as Record<string, unknown>)
     : [{ ...flat }]
   graph.push(breadcrumbFor(routePath))
-  return { '@context': 'https://schema.org', '@graph': graph }
+  // 补日期：页面级节点带 datePublished / dateModified（权威源 config/page_dates.ts）
+  return { '@context': 'https://schema.org', '@graph': applyPageDates(graph, routePath) }
 }

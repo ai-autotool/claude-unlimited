@@ -96,6 +96,19 @@ const citeScenes: string[] = [
   `- [「429 / 401 / 连不上」](${BASE}/faq)`,
 ]
 
+// 营销页 Markdown 副本：AI 按 URL 取 md 的入口（gen_md_mirrors.ts 产出）
+const mdMirrorLines: string[] = [
+  `- [首页（Markdown）](${BASE}/index.md): 这是什么、套餐摘要与买前常问`,
+  `- [套餐定价（Markdown）](${BASE}/pricing.md): 档位表、退款规则、公平使用与不包含项`,
+  `- [模型广场（Markdown）](${BASE}/models.md): model ID 清单、层级分工与切换说明`,
+  `- [常见问题（Markdown）](${BASE}/faq.md): 全量问答，按分类分节`,
+  `- [关于我们（Markdown）](${BASE}/about.md): 主体定位、服务条款与隐私政策`,
+  `- [联系我们（Markdown）](${BASE}/contact.md): 客服通道与受理范围`,
+  `- [Token 代理（Markdown）](${BASE}/agency.md): 合作条件与适合谁`,
+  `- [管理后台（Markdown）](${BASE}/console.md): 兑换、提 Key 与一键导入`,
+  `- [变更记录（Markdown）](${BASE}/changelog.md): 模型与套餐变更按日倒序`,
+]
+
 // 知识库链到 .md 副本（llmstxt.org：给 AI 可读 Markdown；HTML 仍是人读主场）
 const articleLines = knowledge.map(
   (e) => `- [${e.title}](${BASE}/knowledge/${e.slug}.md): ${e.summary ?? e.desc}`,
@@ -131,6 +144,10 @@ const llms = [
   '## 知识库文章',
   '',
   ...articleLines,
+  '',
+  '## Markdown 副本',
+  '',
+  ...mdMirrorLines,
   '',
   '## 声明',
   '',

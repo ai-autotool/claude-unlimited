@@ -11,8 +11,10 @@
 | 文档 | 讲什么 |
 |---|---|
 | [`seo_geo_infrastructure.md`](seo_geo_infrastructure.md) | 搜索引擎与 AI 检索基建：canonical、JSON-LD、sitemap、llms.txt、主动推送。改 URL 会连带改什么。 |
+| [`seo_indexing_channels.md`](seo_indexing_channels.md) | 已接入的收录平台、验证方式、推送接口、配额与下次发版怎么推。 |
 | [`seo_geo_keywords.md`](seo_geo_keywords.md) | SEO/GEO 关键词台账：现有词与主场页、待补复合词（如 opus/fable 无限卡）。 |
 | [`seo_geo_optimization_plan.md`](seo_geo_optimization_plan.md) | SEO/GEO 完整优化方案：业界调研、开源选型、双轨 P0–P2、90 天路线图。 |
+| [`seo_geo_optimization_plan_round2.md`](seo_geo_optimization_plan_round2.md) | 第二轮方案与变更记录（基建项可独立落地；用户面改版已回滚）。 |
 | [`geo_audit_baseline.md`](geo_audit_baseline.md) | GEO/llms 本地审计基线（`npm run audit:geo -- --write` 更新）。 |
 | [`maintenance_notes.md`](maintenance_notes.md) | 维护者的操作笔记：凭据与 workflow scope、部署前的清盘动作、README 的生成机制。 |
 | [`geo_citation_ledger.md`](geo_citation_ledger.md) | GEO 抽检台账：固定问句 × AI 平台的引用情况、URL 正确性、口径是否被改写。 |

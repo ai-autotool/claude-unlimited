@@ -85,6 +85,18 @@
 - [Claude Code 连接中断、等待 API 响应怎么处理](https://claude-unlimited.aiautotools.com/knowledge/claude-code-connection-lost.md): 两分钟自查法、退避超时变量、代理与企业 TLS 中间人证书的处理。
 - [Claude 提示用量上限：分清是哪个计量器](https://claude-unlimited.aiautotools.com/knowledge/claude-code-usage-limit-reached.md): 四类用量消息的区分与处理，/status 是排查账单问题的第一步。
 
+## Markdown 副本
+
+- [首页（Markdown）](https://claude-unlimited.aiautotools.com/index.md): 这是什么、套餐摘要与买前常问
+- [套餐定价（Markdown）](https://claude-unlimited.aiautotools.com/pricing.md): 档位表、退款规则、公平使用与不包含项
+- [模型广场（Markdown）](https://claude-unlimited.aiautotools.com/models.md): model ID 清单、层级分工与切换说明
+- [常见问题（Markdown）](https://claude-unlimited.aiautotools.com/faq.md): 全量问答，按分类分节
+- [关于我们（Markdown）](https://claude-unlimited.aiautotools.com/about.md): 主体定位、服务条款与隐私政策
+- [联系我们（Markdown）](https://claude-unlimited.aiautotools.com/contact.md): 客服通道与受理范围
+- [Token 代理（Markdown）](https://claude-unlimited.aiautotools.com/agency.md): 合作条件与适合谁
+- [管理后台（Markdown）](https://claude-unlimited.aiautotools.com/console.md): 兑换、提 Key 与一键导入
+- [变更记录（Markdown）](https://claude-unlimited.aiautotools.com/changelog.md): 模型与套餐变更按日倒序
+
 ## 声明
 
 - [服务声明与条款](https://claude-unlimited.aiautotools.com/about): Claude 无限卡是独立的第三方 API 网关服务，与 Anthropic 官方无隶属关系。套餐面向个人开发者，不含生产环境流量与超范围压测。购买与发卡由第三方发卡站完成，退款以发卡站商品详情为准。

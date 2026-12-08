@@ -1,0 +1,107 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Claude 无限卡",
+  "serviceType": "Claude API 订阅制网关",
+  "description": "Claude 无限卡官网：订阅期内 Claude API 不按 token 计费，支持 Claude Code、Cursor、WorkBuddy、Trae、Codex 等国内外主流工具。本站只做介绍与答疑，购买跳转第三方发卡站。",
+  "url": "https://claude-unlimited.aiautotools.com/",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://claude-unlimited.aiautotools.com/#org",
+    "name": "Claude 无限卡",
+    "url": "https://claude-unlimited.aiautotools.com/"
+  },
+  "capabilities": [
+    {
+      "name": "订阅期内不按 token 计费",
+      "description": "有效期内不限次数调用，按固定订阅价收费（天卡 ¥14.5/1 天，周卡 ¥70/7 天，月卡 ¥125/30 天，双窗口月卡 ¥165/30 天，三窗口月卡 ¥205/30 天）",
+      "url": "https://claude-unlimited.aiautotools.com/pricing"
+    },
+    {
+      "name": "Fable 5.2 与 Opus 5.5 同价通用",
+      "description": "Fable 5.2（claude-fable-5-2）：最难的编码与推理，长周期自主任务；Opus 5.5（claude-opus-5-5）：复杂推理、架构设计、深度代码分析",
+      "url": "https://claude-unlimited.aiautotools.com/models"
+    },
+    {
+      "name": "一个 Key 通吃主流客户端",
+      "description": "接入只需改 Base URL 与 API Key，支持Claude Code 插件、Claude Code CLI、Claude 桌面版、Codex、WorkBuddy、其它客户端",
+      "url": "https://claude-unlimited.aiautotools.com/guide"
+    },
+    {
+      "name": "人工客服答疑",
+      "description": "QQ 群 1128031797，进群说明来意",
+      "url": "https://claude-unlimited.aiautotools.com/contact"
+    }
+  ],
+  "models": [
+    {
+      "tier": "Fable 5.2",
+      "modelId": "claude-fable-5-2",
+      "scene": "最难的编码与推理，长周期自主任务"
+    },
+    {
+      "tier": "Opus 5.5",
+      "modelId": "claude-opus-5-5",
+      "scene": "复杂推理、架构设计、深度代码分析"
+    },
+    {
+      "tier": "Fable 5",
+      "modelId": "claude-fable-5",
+      "scene": "上一代主力，轻量任务更快"
+    },
+    {
+      "tier": "Sonnet 5.5",
+      "modelId": "claude-sonnet-5-5",
+      "scene": "质量与速度的中间档"
+    },
+    {
+      "tier": "Opus 4.8",
+      "modelId": "claude-opus-4-8",
+      "scene": "需要手动调节思考深度的复杂任务"
+    },
+    {
+      "tier": "Opus 4.7",
+      "modelId": "claude-opus-4-7",
+      "scene": "需要手动调节思考深度的复杂任务"
+    }
+  ],
+  "pricing": [
+    {
+      "name": "天卡",
+      "price": 14.5,
+      "priceCurrency": "CNY",
+      "period": "1 天",
+      "url": "https://catfk.com/item/vfzavb"
+    },
+    {
+      "name": "周卡",
+      "price": 70,
+      "priceCurrency": "CNY",
+      "period": "7 天",
+      "url": "https://catfk.com/item/1ga80a"
+    },
+    {
+      "name": "月卡",
+      "price": 125,
+      "priceCurrency": "CNY",
+      "period": "30 天",
+      "url": "https://catfk.com/item/b8zhn8"
+    },
+    {
+      "name": "双窗口月卡",
+      "price": 165,
+      "priceCurrency": "CNY",
+      "period": "30 天",
+      "url": "https://catfk.com/item/mrj7f7"
+    },
+    {
+      "name": "三窗口月卡",
+      "price": 205,
+      "priceCurrency": "CNY",
+      "period": "30 天",
+      "url": "https://catfk.com/item/igxkqf"
+    }
+  ],
+  "purchaseUrl": "https://catfk.com/shop/2Z0CEP7C",
+  "updated": "2026-11-05"
+}

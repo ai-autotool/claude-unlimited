@@ -17,6 +17,6 @@
       "*.vue": ["./.vitepress/theme/components/*.vue"]
     }
   },
-  "include": ["config/**/*.ts", "scripts/**/*.ts", ".vitepress/**/*.ts", ".vitepress/**/*.vue", "*.mts"],
+  "include": ["config/**/*.ts", "scripts/**/*.ts", ".vitepress/**/*.ts", ".vitepress/**/*.vue", "functions/**/*.ts", "*.mts"],
   "exclude": ["node_modules", ".vitepress/dist", ".vitepress/cache", "docs"]
 }

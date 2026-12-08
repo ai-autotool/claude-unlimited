@@ -649,6 +649,20 @@ for (const k of knowledgeMod.knowledge) {
 
   // GEO Markdown 副本（gen_md_mirrors.ts → public → copy_public）
   ok(fs.existsSync(path.join(DIST, 'guide.md')), 'dist 缺 guide.md（教程索引 Markdown 副本）')
+  ok(fs.existsSync(path.join(DIST, 'index.md')), 'dist 缺 index.md（首页 Markdown 副本）')
+  {
+    const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
+    const base = siteConfig.url.replace(/\/+$/, '')
+    ok(
+      homeHtml.includes(`href="${base}/index.md" rel="alternate" type="text/markdown"`) ||
+        homeHtml.includes(`rel="alternate" type="text/markdown" href="${base}/index.md"`) ||
+        homeHtml.includes(`href="/index.md" rel="alternate" type="text/markdown"`),
+      'index.html 缺 rel=alternate type=text/markdown 指向 index.md',
+    )
+  }
+  for (const page of ['pricing', 'models', 'faq', 'about', 'contact', 'agency', 'console', 'changelog']) {
+    ok(fs.existsSync(path.join(DIST, `${page}.md`)), `dist 缺 ${page}.md（营销页 Markdown 副本）`)
+  }
   for (const e of knowledgeMod.knowledge) {
     ok(
       fs.existsSync(path.join(DIST, 'knowledge', `${e.slug}.md`)),
@@ -658,6 +672,39 @@ for (const k of knowledgeMod.knowledge) {
   for (const p of guidePages) {
     const scene = p.slug.replace(/^\/guide\//, '')
     ok(fs.existsSync(path.join(DIST, 'guide', `${scene}.md`)), `dist 缺 guide/${scene}.md`)
+  }
+
+  // AI 发现端点（gen_ai_endpoints.ts）
+  ok(fs.existsSync(path.join(DIST, '.well-known', 'ai.txt')), 'dist 缺 .well-known/ai.txt')
+  ok(fs.existsSync(path.join(DIST, 'ai', 'summary.json')), 'dist 缺 ai/summary.json')
+  ok(fs.existsSync(path.join(DIST, 'ai', 'faq.json')), 'dist 缺 ai/faq.json')
+  ok(fs.existsSync(path.join(DIST, 'ai', 'service.json')), 'dist 缺 ai/service.json')
+
+  // Pages Functions 调用范围：只有首页进函数（markdown 协商），不能写成 /*
+  const routesPath = path.join(DIST, '_routes.json')
+  ok(fs.existsSync(routesPath), 'dist 缺 _routes.json（Pages Functions 调用范围）')
+  if (fs.existsSync(routesPath)) {
+    let routes = null
+    try {
+      routes = JSON.parse(fs.readFileSync(routesPath, 'utf8'))
+    } catch (e) {
+      ok(false, `_routes.json 不是合法 JSON：${e.message}`)
+    }
+    if (routes) {
+      ok(routes.version === 1, '_routes.json 的 version 必须是 1')
+      ok(
+        Array.isArray(routes.include) && routes.include.length > 0,
+        '_routes.json 至少要有一条 include 规则',
+      )
+      ok(
+        Array.isArray(routes.include) && !routes.include.includes('/*'),
+        '_routes.json 的 include 不能是 /*（会让全部请求走函数层，_headers / _redirects 失效）',
+      )
+      ok(
+        Array.isArray(routes.exclude) && routes.exclude.length === 0,
+        '_routes.json 不该有 exclude 规则：首页之外的路径一律走静态资源',
+      )
+    }
   }
 
   // 关键 JSON-LD 类型在场（gen_jsonld.ts 注入在最后一个 </body> 前）

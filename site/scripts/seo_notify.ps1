@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  官网发版后通知搜索引擎：IndexNow + Bing API + 百度推送（可选）+ GSC 交 sitemap。
+  官网发版后通知搜索引擎：IndexNow + Bing API + 百度推送（可选）+ 头条搜索 + 神马 + GSC 交 sitemap。
 
 .DESCRIPTION
   URL 列表从已构建的 sitemap.xml 读取，避免手写清单与站点内容脱节。
@@ -345,9 +345,198 @@ function Submit-GscSitemap {
   }
 }
 
+function Get-ToutiaoPushOrder {
+  <#
+    头条 URL 提交日配额约 2000，比百度宽裕；仍按商业价值优先，文章页压后。
+    台账跳过已推过的 URL，发版后只补新页。
+  #>
+  param([string[]]$AllUrls)
+
+  $priority = @('/console', '/agency', '/', '/pricing', '/models', '/contact', '/guide', '/about', '/faq', '/changelog', '/knowledge')
+  $stateDir = Join-Path $RepoRoot 'temp\seo_push'
+  $recordFile = Join-Path $stateDir 'toutiao_pushed.txt'
+  $pushed = Get-PushedSet $recordFile
+
+  $rows = New-Object 'System.Collections.Generic.List[object]'
+  for ($i = 0; $i -lt $AllUrls.Count; $i++) {
+    $u = [string]$AllUrls[$i]
+    if ($pushed.Contains($u)) { continue }
+    $path = ([uri]$u).AbsolutePath
+    $rank = [array]::IndexOf($priority, $path)
+    if ($rank -lt 0) { $rank = if ($path -like '*/knowledge/*') { 100 } else { 50 } }
+    $rows.Add([pscustomobject]@{ Url = $u; Rank = $rank; Seq = $i })
+  }
+  if ($rows.Count -le 1) { return @($rows | ForEach-Object { $_.Url }) }
+
+  $arr = $rows.ToArray()
+  [Array]::Sort($arr, [System.Comparison[object]] {
+    param($a, $b)
+    if ($a.Rank -ne $b.Rank) {
+      if ($a.Rank -lt $b.Rank) { return -1 }
+      return 1
+    }
+    if ($a.Seq -lt $b.Seq) { return -1 }
+    if ($a.Seq -gt $b.Seq) { return 1 }
+    return 0
+  })
+  return @($arr | ForEach-Object { $_.Url })
+}
+
+function Submit-Toutiao {
+  <#
+    头条搜索有两条通道：
+    1) 站长后台「链接提交」——浏览器里手动/半自动交 sitemap 与 URL 列表（本次已做）；
+    2) 自动收录 token —— 等同官方 push.js：GET zhanzhang.toutiao.com/s.gif?url=&token=
+       发版脚本走这条，可按优先级批量推；token 与页面里 ttzz 脚本同源，是公开站点标识。
+  #>
+  $token = $env:TOUTIAO_ZZ_TOKEN
+  if (-not $token) {
+    Write-Host ''
+    Write-Host 'Toutiao: skip (未设 TOUTIAO_ZZ_TOKEN，需先在 zhanzhang.toutiao.com 加站并开自动收录)'
+    return
+  }
+
+  $stateDir = Join-Path $RepoRoot 'temp\seo_push'
+  $recordFile = Join-Path $stateDir 'toutiao_pushed.txt'
+  $ordered = @(Get-ToutiaoPushOrder -AllUrls $Urls)
+  $limit = if ($env:TOUTIAO_LIMIT) { [int]$env:TOUTIAO_LIMIT } else { 100 }
+  Write-Host ''
+  Write-Host "Toutiao: 待推 $($ordered.Count) 条（总 $($Urls.Count)，本次上限 $limit）"
+  if ($ordered.Count -eq 0) {
+    Write-Host 'Toutiao: 没有待推的新 URL（台账已覆盖全部页面）'
+    return
+  }
+  $todo = @($ordered)[0..([Math]::Min($limit, $ordered.Count) - 1)]
+  foreach ($u in $todo) { Write-Host "  队列: $u" }
+  if ($DryRun) { return }
+
+  $ok = 0
+  foreach ($u in $todo) {
+    $endpoint = 'https://zhanzhang.toutiao.com/s.gif?url=' + [uri]::EscapeDataString($u) + '&token=' + [uri]::EscapeDataString($token)
+    try {
+      $resp = Invoke-WebRequest -Uri $endpoint -Method GET -UseBasicParsing
+      Write-Host "Toutiao OK: $u -> HTTP $($resp.StatusCode)"
+      Add-Pushed -RecordFile $recordFile -Url $u
+      $ok++
+    } catch {
+      Write-Warning "Toutiao failed ($u): $_"
+      break
+    }
+  }
+  Write-Host "Toutiao: 本次提交 $ok 条，台账 $recordFile（已累计 $((Get-PushedSet $recordFile).Count) 条）"
+}
+
+function Get-ShenmaPushOrder {
+  <#
+    神马主动推送走 MIP 接口（resource_name=mip_add）；配额比百度宽，仍按商业价值优先。
+    台账跳过已推过的 URL，发版后只补新页。
+  #>
+  param([string[]]$AllUrls)
+
+  $priority = @('/console', '/agency', '/', '/pricing', '/models', '/contact', '/guide', '/about', '/faq', '/changelog', '/knowledge')
+  $stateDir = Join-Path $RepoRoot 'temp\seo_push'
+  $recordFile = Join-Path $stateDir 'shenma_pushed.txt'
+  $pushed = Get-PushedSet $recordFile
+
+  $rows = New-Object 'System.Collections.Generic.List[object]'
+  for ($i = 0; $i -lt $AllUrls.Count; $i++) {
+    $u = [string]$AllUrls[$i]
+    if ($pushed.Contains($u)) { continue }
+    $path = ([uri]$u).AbsolutePath
+    $rank = [array]::IndexOf($priority, $path)
+    if ($rank -lt 0) { $rank = if ($path -like '*/knowledge/*') { 100 } else { 50 } }
+    $rows.Add([pscustomobject]@{ Url = $u; Rank = $rank; Seq = $i })
+  }
+  if ($rows.Count -le 1) { return @($rows | ForEach-Object { $_.Url }) }
+
+  $arr = $rows.ToArray()
+  [Array]::Sort($arr, [System.Comparison[object]] {
+    param($a, $b)
+    if ($a.Rank -ne $b.Rank) {
+      if ($a.Rank -lt $b.Rank) { return -1 }
+      return 1
+    }
+    if ($a.Seq -lt $b.Seq) { return -1 }
+    if ($a.Seq -gt $b.Seq) { return 1 }
+    return 0
+  })
+  return @($arr | ForEach-Object { $_.Url })
+}
+
+function Submit-Shenma {
+  <#
+    神马站长 MIP 主动推送：
+    POST https://data.zhanzhang.sm.cn/push?site=&user_name=&resource_name=mip_add&token=
+    Body 为换行分隔 URL；returnCode 200 表示接收成功。
+    Authkey 在 zhanzhang.sm.cn → 数据提交 → MIP数据提交 → 获取/更新。
+  #>
+  $site = $env:SHENMA_SITE
+  $user = $env:SHENMA_USER
+  $token = $env:SHENMA_TOKEN
+  if (-not $site -or -not $user -or -not $token) {
+    Write-Host ''
+    Write-Host 'Shenma: skip (未设 SHENMA_SITE / SHENMA_USER / SHENMA_TOKEN，需先在 zhanzhang.sm.cn 加站并取 Authkey)'
+    return
+  }
+  $site = $site.Trim() -replace '^https?://', '' -replace '/$', ''
+
+  $stateDir = Join-Path $RepoRoot 'temp\seo_push'
+  $recordFile = Join-Path $stateDir 'shenma_pushed.txt'
+  $ordered = @(Get-ShenmaPushOrder -AllUrls $Urls)
+  $limit = if ($env:SHENMA_LIMIT) { [int]$env:SHENMA_LIMIT } else { 100 }
+  Write-Host ''
+  Write-Host "Shenma: 待推 $($ordered.Count) 条（总 $($Urls.Count)，本次上限 $limit，site=$site）"
+  if ($ordered.Count -eq 0) {
+    Write-Host 'Shenma: 没有待推的新 URL（台账已覆盖全部页面）'
+    return
+  }
+  $todo = @($ordered)[0..([Math]::Min($limit, $ordered.Count) - 1)]
+  foreach ($u in $todo) { Write-Host "  队列: $u" }
+  if ($DryRun) { return }
+
+  $endpoint = 'https://data.zhanzhang.sm.cn/push?site=' + [uri]::EscapeDataString($site)
+  $endpoint = $endpoint + '&user_name=' + [uri]::EscapeDataString($user)
+  $endpoint = $endpoint + '&resource_name=mip_add'
+  $endpoint = $endpoint + '&token=' + [uri]::EscapeDataString($token)
+  $body = ($todo -join "`n")
+  try {
+    $resp = Invoke-WebRequest -Uri $endpoint -Method POST -Body ([System.Text.Encoding]::UTF8.GetBytes($body)) -ContentType 'text/plain; charset=utf-8' -UseBasicParsing
+    # PS 5.1 偶发把 Content 收成 byte[]，需转回 UTF-8 再解析 JSON
+    $raw = $resp.Content
+    if ($raw -is [byte[]]) {
+      $text = [System.Text.Encoding]::UTF8.GetString($raw)
+    } else {
+      $text = [string]$raw
+    }
+    Write-Host "Shenma: HTTP $($resp.StatusCode) $text"
+    $j = $null
+    try { $j = $text | ConvertFrom-Json } catch { }
+    if ($null -ne $j -and [int]$j.returnCode -eq 200) {
+      foreach ($u in $todo) { Add-Pushed -RecordFile $recordFile -Url $u }
+      Write-Host "Shenma: 本次提交 $($todo.Count) 条，台账 $recordFile（已累计 $((Get-PushedSet $recordFile).Count) 条）"
+    } elseif ($null -ne $j) {
+      Write-Warning "Shenma failed: returnCode=$($j.returnCode) errorMsg=$($j.errorMsg)"
+    } else {
+      Write-Warning "Shenma: unexpected response: $text"
+    }
+  } catch {
+    $errBody = ''
+    try {
+      $stream = $_.Exception.Response.GetResponseStream()
+      if ($null -ne $stream) {
+        $reader = New-Object System.IO.StreamReader($stream)
+        $errBody = $reader.ReadToEnd()
+      }
+    } catch { }
+    Write-Warning "Shenma failed: $errBody $_"
+  }
+}
+
 Submit-IndexNow
 Submit-Bing
 Submit-Baidu
+Submit-Toutiao
+Submit-Shenma
 Submit-GscSitemap
 Write-Host ''
 Write-Host 'done.'

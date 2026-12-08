@@ -42,6 +42,18 @@ function localTailscaleHost(): string {
  */
 export const SITE_URL = siteConfig.url.replace(/\/+$/, '')
 
+/** 营销页 Markdown 副本（gen_md_mirrors → public/<page>.md）；首页单独处理（path 为空串） */
+const MARKETING_MD_MIRRORS = new Set([
+  'pricing',
+  'models',
+  'faq',
+  'about',
+  'contact',
+  'agency',
+  'console',
+  'changelog',
+])
+
 const titleTemplate = process.env.NODE_ENV === 'production' ? ':title | Claude 无限卡' : 'site'
 
 export default defineConfig({
@@ -133,6 +145,14 @@ export default defineConfig({
       head.push(['link', { rel: 'alternate', type: 'text/markdown', href: `${base}/guide.md` }])
     } else if (path.startsWith('guide/')) {
       head.push(['link', { rel: 'alternate', type: 'text/markdown', href: `${base}/${path}.md` }])
+    }
+    // 营销页 Markdown 副本（AI 按 URL 取 md；不影响 HTML 可见结构）
+    if (MARKETING_MD_MIRRORS.has(path)) {
+      head.push(['link', { rel: 'alternate', type: 'text/markdown', href: `${base}/${path}.md` }])
+    }
+    // 首页 path 为空串，单独挂 index.md
+    if (!path) {
+      head.push(['link', { rel: 'alternate', type: 'text/markdown', href: `${base}/index.md` }])
     }
     return head
   },
