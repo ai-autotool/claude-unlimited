@@ -125,11 +125,11 @@ export ANTHROPIC_API_KEY="sk-..."
 
 | 档位 | 有效期 | 价格 | 备注 | 购买 |
 |---|---|---|---|---|
-| 无限卡 · 天卡 | 1 天 | ¥14.5 <s>¥16.5</s> |  | [购买](https://catfk.com/item/vfzavb) |
-| 无限卡 · 周卡 | 7 天 | ¥70 |  | [购买](https://catfk.com/item/1ga80a) |
-| 无限卡 · 月卡 | 30 天 | ¥125 | 最多人选 | [购买](https://catfk.com/item/b8zhn8) |
-| 无限卡 · 双窗口月卡 | 30 天 | ¥165 | 双会话 | [购买](https://catfk.com/item/mrj7f7) |
-| 无限卡 · 三窗口月卡 | 30 天 | ¥205 | 三会话 | [购买](https://catfk.com/item/igxkqf) |
+| 无限卡 · 天卡 | 1 天 | ¥16.5 <s>¥25</s> |  | [购买](https://catfk.com/item/vfzavb) |
+| 无限卡 · 周卡 | 7 天 | ¥80 |  | [购买](https://catfk.com/item/1ga80a) |
+| 无限卡 · 月卡 | 30 天 | ¥145 | 最多人选 | [购买](https://catfk.com/item/b8zhn8) |
+| 无限卡 · 双窗口月卡 | 30 天 | ¥185 | 双会话 | [购买](https://catfk.com/item/mrj7f7) |
+| 无限卡 · 三窗口月卡 | 30 天 | ¥225 | 三会话 | [购买](https://catfk.com/item/igxkqf) |
 
 <!-- readme:plans:end -->
 

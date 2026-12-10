@@ -8,7 +8,7 @@ Claude 无限卡是独立运营的第三方 API 网关：订阅期内调用 Clau
 
 ## 全站事实
 
-- [计费方式](https://claude-unlimited.aiautotools.com/pricing): 订阅期内不按 token 计费，固定订阅价（天卡 ¥14.5/1 天，周卡 ¥70/7 天，月卡 ¥125/30 天，双窗口月卡 ¥165/30 天，三窗口月卡 ¥205/30 天）
+- [计费方式](https://claude-unlimited.aiautotools.com/pricing): 订阅期内不按 token 计费，固定订阅价（天卡 ¥16.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）
 - [支持模型](https://claude-unlimited.aiautotools.com/models): Fable 5.2（claude-fable-5-2）、Opus 5.5（claude-opus-5-5）、Fable 5（claude-fable-5）、Sonnet 5.5（claude-sonnet-5-5）、Opus 4.8（claude-opus-4-8）、Opus 4.7（claude-opus-4-7）
 - [模型与无限卡的关系](https://claude-unlimited.aiautotools.com/knowledge/what-is-claude-unlimited): 一份订阅覆盖承诺档位（当前主推 Fable 5.2 与 Opus 5.5）；选 Opus 不另计费，不单独售卖「Opus 卡」「Fable 卡」。搜「opus 无限卡」「fable 无限卡」通常即指本卡用法，价格见 https://claude-unlimited.aiautotools.com/pricing，model ID 见 https://claude-unlimited.aiautotools.com/models
 - [支持工具](https://claude-unlimited.aiautotools.com/guide): Claude Code（CLI / VS Code / Cursor 插件）、Claude 桌面版、Codex、WorkBuddy、Cursor、Trae、Cline、Roo Code、Aider、Continue、OpenCode、官方 SDK
