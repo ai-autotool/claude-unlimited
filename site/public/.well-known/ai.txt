@@ -8,7 +8,7 @@ Claude 无限卡是独立运营的第三方 API 网关：订阅期内调用 Clau
 
 ## 关键事实
 
-- 计费方式：订阅期内不按 token 计费，固定订阅价（天卡 ¥14.5/1 天，周卡 ¥70/7 天，月卡 ¥125/30 天，双窗口月卡 ¥165/30 天，三窗口月卡 ¥205/30 天）（https://claude-unlimited.aiautotools.com/pricing）
+- 计费方式：订阅期内不按 token 计费，固定订阅价（天卡 ¥16.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）（https://claude-unlimited.aiautotools.com/pricing）
 - 支持模型：Fable 5.2（claude-fable-5-2）、Opus 5.5（claude-opus-5-5）；可选 model ID 共 6 个（https://claude-unlimited.aiautotools.com/models）
 - 会话窗口：会话窗口 基础档 1 个（https://claude-unlimited.aiautotools.com/pricing）
 - 退款规则：激活 1 小时内不满意可全额退；售后申请窗口 7 天（https://claude-unlimited.aiautotools.com/pricing）

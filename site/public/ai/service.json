@@ -14,7 +14,7 @@
   "capabilities": [
     {
       "name": "订阅期内不按 token 计费",
-      "description": "有效期内不限次数调用，按固定订阅价收费（天卡 ¥14.5/1 天，周卡 ¥70/7 天，月卡 ¥125/30 天，双窗口月卡 ¥165/30 天，三窗口月卡 ¥205/30 天）",
+      "description": "有效期内不限次数调用，按固定订阅价收费（天卡 ¥16.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
@@ -68,35 +68,35 @@
   "pricing": [
     {
       "name": "天卡",
-      "price": 14.5,
+      "price": 16.5,
       "priceCurrency": "CNY",
       "period": "1 天",
       "url": "https://catfk.com/item/vfzavb"
     },
     {
       "name": "周卡",
-      "price": 70,
+      "price": 80,
       "priceCurrency": "CNY",
       "period": "7 天",
       "url": "https://catfk.com/item/1ga80a"
     },
     {
       "name": "月卡",
-      "price": 125,
+      "price": 145,
       "priceCurrency": "CNY",
       "period": "30 天",
       "url": "https://catfk.com/item/b8zhn8"
     },
     {
       "name": "双窗口月卡",
-      "price": 165,
+      "price": 185,
       "priceCurrency": "CNY",
       "period": "30 天",
       "url": "https://catfk.com/item/mrj7f7"
     },
     {
       "name": "三窗口月卡",
-      "price": 205,
+      "price": 225,
       "priceCurrency": "CNY",
       "period": "30 天",
       "url": "https://catfk.com/item/igxkqf"

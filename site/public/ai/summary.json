@@ -12,7 +12,7 @@
   "facts": [
     {
       "label": "计费方式",
-      "value": "订阅期内不按 token 计费，固定订阅价（天卡 ¥14.5/1 天，周卡 ¥70/7 天，月卡 ¥125/30 天，双窗口月卡 ¥165/30 天，三窗口月卡 ¥205/30 天）",
+      "value": "订阅期内不按 token 计费，固定订阅价（天卡 ¥16.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
@@ -87,31 +87,31 @@
     {
       "name": "天卡",
       "period": "1 天",
-      "price": "¥14.5",
+      "price": "¥16.5",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
       "name": "周卡",
       "period": "7 天",
-      "price": "¥70",
+      "price": "¥80",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
       "name": "月卡",
       "period": "30 天",
-      "price": "¥125",
+      "price": "¥145",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
       "name": "双窗口月卡",
       "period": "30 天",
-      "price": "¥165",
+      "price": "¥185",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
       "name": "三窗口月卡",
       "period": "30 天",
-      "price": "¥205",
+      "price": "¥225",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     }
   ],

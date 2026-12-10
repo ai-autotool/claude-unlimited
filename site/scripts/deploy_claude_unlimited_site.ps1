@@ -15,8 +15,15 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$SiteDir = Split-Path -Parent $PSScriptRoot
-Set-Location $SiteDir
+# Resolve the Windows "My Documents" junction to the real Documents path.
+# Building under the junction makes VitePress bake relativePath like
+# ../../../../../Documents/Token_Platform/... into page chunks; the client then
+# rewrites the address bar. check_dist blocks that; always build from realpath.
+$SiteDirRaw = Split-Path -Parent $PSScriptRoot
+$SiteDir = (& node -e "process.stdout.write(require('fs').realpathSync(process.argv[1]))" $SiteDirRaw)
+if (-not $SiteDir) { throw "Could not resolve real path for site dir: $SiteDirRaw" }
+Set-Location -LiteralPath $SiteDir
+Write-Host "Build cwd (realpath): $SiteDir"
 
 if (-not $env:CLOUDFLARE_API_TOKEN) {
   throw 'Missing env var CLOUDFLARE_API_TOKEN. Set it in your PowerShell profile / session (same token as the Product project); never commit it.'
