@@ -1,6 +1,6 @@
 # 使用教程（仓库副本）
 
-> 从换取 API Key 到检测链路，选你的客户端照着做就行。Claude Code 插件、Claude Code CLI、Claude 桌面版、Codex、WorkBuddy、Cursor 各有一条完整路径，每步都有真实截图，不用先懂原理。
+> Claude 无限卡按客户端接入：从换取 API Key 到检测链路，选你的客户端照着做。Claude Code 插件、CLI、桌面版、Codex、WorkBuddy、Cursor 各有一条完整路径，每步都有真实截图。
 
 本目录是官网[使用教程](https://claude-unlimited.aiautotools.com/guide)的仓库副本：同一份正文与真实截图说明。
 

@@ -79,7 +79,7 @@ model ID：claude-fable-5-2（最强档，编码与推理拉满，适合难任�
 
 两行复制下来就能配。
 
-[管理后台说明](https://claude-unlimited.aiautotools.com/console) · [使用教程](https://claude-unlimited.aiautotools.com/guide)
+[管理后台说明](https://claude-unlimited.aiautotools.com/console) · [按客户端接入](https://claude-unlimited.aiautotools.com/guide)
 
 ### Base URL 结尾要不要加 /v1？
 
@@ -94,7 +94,7 @@ CC Switch 是管理 Claude Code / Codex 等供应商配置的小工具（Windows
 
 小白建议装：配一次，终端与编辑器插件一起生效。高手可跳过，直接写环境变量或 settings.json。逐步操作见教程。
 
-[CC Switch 官网](https://ccswitch.io/) · [Claude Code 配置教程](https://claude-unlimited.aiautotools.com/guide/cc)
+[CC Switch 官网](https://ccswitch.io/) · [Claude Code 无限卡（插件）](https://claude-unlimited.aiautotools.com/guide/cc)
 
 ### 「一键导入配置」点了没反应怎么办？
 
@@ -113,9 +113,9 @@ CC Switch 是管理 Claude Code / Codex 等供应商配置的小工具（Windows
 - CC Switch（若在用）是否已「启用」，并点过「检测链路」；模型列表空则再「获取模型列表」后保存；
 - 改完后是否重开了终端或编辑器。
 
-逐步截图与各客户端差异见使用教程。
+逐步截图与各客户端差异见接入指南。
 
-[教程 · 启用并检测链路](https://claude-unlimited.aiautotools.com/guide/cc#cc-enable) · [按客户端看教程](https://claude-unlimited.aiautotools.com/guide)
+[教程 · 启用并检测链路](https://claude-unlimited.aiautotools.com/guide/cc#cc-enable) · [按客户端接入](https://claude-unlimited.aiautotools.com/guide)
 
 ## 日常使用
 

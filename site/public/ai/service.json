@@ -14,7 +14,7 @@
   "capabilities": [
     {
       "name": "订阅期内不按 token 计费",
-      "description": "有效期内不限次数调用，按固定订阅价收费（天卡 ¥16.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）",
+      "description": "有效期内不限次数调用，按固定订阅价收费（天卡 ¥14.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
@@ -68,7 +68,7 @@
   "pricing": [
     {
       "name": "天卡",
-      "price": 16.5,
+      "price": 14.5,
       "priceCurrency": "CNY",
       "period": "1 天",
       "url": "https://catfk.com/item/vfzavb"

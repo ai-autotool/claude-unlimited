@@ -128,11 +128,11 @@ export const unlimitedTiers: PlanTier[] = [
     tagline: '先试一天',
     period: '1 天',
     days: 1,
-    price: '¥16.5',
-    amount: 16.5,
+    price: '¥14.5',
+    amount: 14.5,
     original: '¥25',
-    discount: '6.6 折',
-    stock: 5,
+    discount: '5.8 折',
+    stock: 1,
     features: [
       '同时 1 个会话窗口',
       '不限次数调用 Fable 5.2 与 Opus 5.5',
@@ -197,7 +197,7 @@ export const unlimitedTiers: PlanTier[] = [
     days: 30,
     price: '¥185',
     amount: 185,
-    stock: 4,
+    stock: 3,
     features: [
       '同时可开 2 个会话窗口',
       '即使只开 1 个窗口，响应也更从容',
@@ -220,7 +220,7 @@ export const unlimitedTiers: PlanTier[] = [
     days: 30,
     price: '¥225',
     amount: 225,
-    stock: 7,
+    stock: 5,
     features: [
       '同时可开 3 个会话窗口',
       '即使只开 1 个窗口，响应也更从容',

@@ -1,8 +1,8 @@
 <!-- markdown mirror for AI / agents; HTML: https://claude-unlimited.aiautotools.com/guide/cli -->
 
-# Claude Code CLI 教程：终端安装与配置
+# 在终端用 Claude Code 无限卡：CLI 安装与环境变量
 
-> **一句话答案**：Claude Code CLI 只要五步：把卡密换成 API Key，用官方安装脚本装上 CLI，设 ANTHROPIC_BASE_URL 与 ANTHROPIC_API_KEY 两个环境变量，在项目目录里跑 claude 验证，最后用 /init 生成 CLAUDE.md 开始第一段会话。
+> **一句话答案**：终端里可以用 Claude Code 无限卡：把卡密换成 API Key，用官方脚本装 CLI，设 ANTHROPIC_BASE_URL（不带 /v1）与 ANTHROPIC_API_KEY，在项目目录跑 claude 验证，再用 /init 生成 CLAUDE.md 开始会话。
 
 终端里跑 Claude Code，跟着走完这五步就能开始第一段会话。
 
@@ -94,17 +94,17 @@ CLI 只认两个环境变量：ANTHROPIC_BASE_URL 指向网关，ANTHROPIC_API_K
 
 ## 常见问题
 
+### Claude Code CLI 怎么接无限卡？
+
+换 API Key 后设两个环境变量：ANTHROPIC_BASE_URL 填网关根地址（不带 /v1），ANTHROPIC_API_KEY 填 sk- 开头的 Key；再用官方脚本装好 CLI，进项目跑 claude 即可。
+
 ### Claude Code CLI 怎么装？
 
 Windows 在 PowerShell 里跑 irm https://claude.ai/install.ps1 | iex，macOS 与 Linux 跑 curl -fsSL https://claude.ai/install.sh | bash，装完开个新终端输入 claude --version 验证。
 
 ### 不用 CC Switch 能配吗？
 
-能。CLI 认两个环境变量：ANTHROPIC_BASE_URL 填网关根地址（不带 /v1），ANTHROPIC_API_KEY 填 sk- 开头的 Key。也可以写进 ~/.claude/settings.json 的 env 块长期生效。
-
-### 装完提示找不到 claude 命令？
-
-安装目录还没进 PATH。关掉当前终端窗口重开一个再试；还不行就把安装目录加进系统 PATH，或者去 CC Switch 一键导入配置，它会替你把配置写好。
+能。CLI 认两个环境变量即可；也可以写进 ~/.claude/settings.json 的 env 块长期生效。
 
 ### 怎么确认它连的是本卡而不是官方？
 
@@ -113,5 +113,5 @@ Windows 在 PowerShell 里跑 irm https://claude.ai/install.ps1 | iex，macOS �
 ## 相关阅读
 
 - [Claude Code 命令与参数速查：会话内和命令行](../knowledge/claude-code-cli-cheatsheet.md)
-- [Claude Code 插件教程：VS Code 与 Cursor](cc.md)
+- [在 VS Code、Cursor 里用 Claude Code 无限卡](cc.md)
 - [Claude Code 教程：第一次会话之后怎么用](../knowledge/claude-code-tutorial.md)

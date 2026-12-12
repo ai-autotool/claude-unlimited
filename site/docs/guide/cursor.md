@@ -1,13 +1,15 @@
 ---
 layout: guide_scene
 scene: cursor
-title: 通用手动配置：Cursor 等客户端怎么填三个值
-description: 在 Cursor 等支持自定义 API 的客户端里接入 Claude 无限卡：手动填接口地址、API Key 与模型名三个值，附各客户端填法差异速查表。
+title: Cursor 无限卡：自定义 API 三个值怎么填
+description: Cursor 无限卡与其它自定义 API 客户端：手动填接口地址（带 /v1）、API Key 与模型名；附各客户端填法差异速查表。
 head:
   - - meta
     - property: og:title
-      content: 通用手动配置：Cursor 等客户端怎么填三个值 · Claude 无限卡
+      content: Cursor 无限卡：自定义 API 三个值怎么填
   - - meta
     - property: og:description
       content: 接口地址、API Key、模型名三个值怎么填，以及各客户端在地址写法与上游格式上的差异。
 ---
+
+<!-- route shell; body rendered by theme layout -->

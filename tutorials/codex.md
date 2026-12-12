@@ -1,8 +1,8 @@
 <!-- markdown mirror for AI / agents; HTML: https://claude-unlimited.aiautotools.com/guide/codex -->
 
-# Codex 教程：接入 Claude 无限卡并配置模型列表
+# 在 Codex 里用 Claude 无限卡：上游格式与模型
 
-> **一句话答案**：Codex 要在 CC Switch 里新增一个 Codex 供应商，上游格式必须选 Anthropic Messages 并开启路由，配置好模型列表后启用并检测链路，最后彻底重启 Codex 才会生效。
+> **一句话答案**：Codex 可以用 Claude 无限卡：在 CC Switch 新增 Codex 供应商，上游格式必须选 Anthropic Messages 并开路由，配好模型列表后启用并检测链路，最后彻底重启 Codex 才会生效。
 
 Codex 接入本卡比别的客户端多两个关键动作，这一页逐节标出来。
 
@@ -116,7 +116,7 @@ Codex 只在启动时读一次配置，这一步不做，前面所有配置都�
 
 ## 常见问题
 
-### Codex 怎么配置 Claude 无限卡？
+### Codex 怎么接 Claude 无限卡？
 
 在 CC Switch 新增 Codex 供应商，填接口地址（带 /v1）与 API Key，默认模型填 claude-opus-5-5，上游格式选 Anthropic Messages，开启路由里的 Codex 开关，启用检测后彻底重启 Codex。
 

@@ -259,7 +259,7 @@ function breadcrumbFor(route: string) {
     const url = '/' + acc.join('/')
     let name = s
     if (acc.length === 1 && s === 'knowledge') name = 'Claude 知识库'
-    else if (acc.length === 1 && s === 'guide') name = '使用教程'
+    else if (acc.length === 1 && s === 'guide') name = '接入指南'
     // 教程场景页（/guide/cc 等）：用场景短名（Claude Code、Codex…），不要把 slug 片段原文
     // 当面包屑标题——爬虫按可见标题理解层级，'cc' 对人和 AI 都是噪声。
     else if (acc.length === 2 && acc[0] === 'guide') name = guidePages.find((p) => p.slug.slice(1) === acc[1])?.nav ?? s

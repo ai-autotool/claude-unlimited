@@ -12,7 +12,7 @@
   "facts": [
     {
       "label": "计费方式",
-      "value": "订阅期内不按 token 计费，固定订阅价（天卡 ¥16.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）",
+      "value": "订阅期内不按 token 计费，固定订阅价（天卡 ¥14.5/1 天，周卡 ¥80/7 天，月卡 ¥145/30 天，双窗口月卡 ¥185/30 天，三窗口月卡 ¥225/30 天）",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
@@ -87,7 +87,7 @@
     {
       "name": "天卡",
       "period": "1 天",
-      "price": "¥16.5",
+      "price": "¥14.5",
       "url": "https://claude-unlimited.aiautotools.com/pricing"
     },
     {
@@ -343,27 +343,27 @@
   ],
   "guide": [
     {
-      "title": "Claude Code 插件教程：VS Code、Cursor",
+      "title": "在 VS Code、Cursor 里用 Claude Code 无限卡",
       "url": "https://claude-unlimited.aiautotools.com/guide/cc"
     },
     {
-      "title": "Claude Code CLI 教程：终端安装与配置",
+      "title": "在终端用 Claude Code 无限卡：CLI 安装与环境变量",
       "url": "https://claude-unlimited.aiautotools.com/guide/cli"
     },
     {
-      "title": "Claude 桌面版教程：新增供应商、开启路由与安装",
+      "title": "在 Claude 桌面版里用无限卡：供应商与路由",
       "url": "https://claude-unlimited.aiautotools.com/guide/desktop"
     },
     {
-      "title": "Codex 教程：接入 Claude 无限卡并配置模型列表",
+      "title": "在 Codex 里用 Claude 无限卡：上游格式与模型",
       "url": "https://claude-unlimited.aiautotools.com/guide/codex"
     },
     {
-      "title": "WorkBuddy 教程：添加自定义模型并切换使用",
+      "title": "在 WorkBuddy 里用 Claude 无限卡：自定义模型三步",
       "url": "https://claude-unlimited.aiautotools.com/guide/workbuddy"
     },
     {
-      "title": "通用手动配置：Cursor 等客户端怎么填三个值",
+      "title": "Cursor 无限卡：自定义 API 三个值怎么填",
       "url": "https://claude-unlimited.aiautotools.com/guide/cursor"
     }
   ],

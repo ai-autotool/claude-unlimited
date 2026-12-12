@@ -173,7 +173,7 @@ model ID：claude-fable-5-2（最强档，编码与推理拉满，适合难任�
 两行复制下来就能配。`,
     links: [
       { text: '管理后台说明', url: '/console' },
-      { text: '使用教程', url: '/guide' },
+      { text: '按客户端接入', url: '/guide' },
     ],
   },
   {
@@ -205,7 +205,7 @@ OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy：填带 /v1 的地址。
 小白建议装：配一次，终端与编辑器插件一起生效。高手可跳过，直接写环境变量或 settings.json。逐步操作见教程。`,
     links: [
       { text: 'CC Switch 官网', url: partnerUrl('ccswitch') || 'https://ccswitch.io/', external: true },
-      { text: 'Claude Code 配置教程', url: '/guide/cc' },
+      { text: 'Claude Code 无限卡（插件）', url: '/guide/cc' },
     ],
   },
   {
@@ -239,10 +239,10 @@ OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy：填带 /v1 的地址。
 - CC Switch（若在用）是否已「启用」，并点过「检测链路」；模型列表空则再「获取模型列表」后保存；
 - 改完后是否重开了终端或编辑器。
 
-逐步截图与各客户端差异见使用教程。`,
+逐步截图与各客户端差异见接入指南。`,
     links: [
       { text: '教程 · 启用并检测链路', url: '/guide/cc#cc-enable' },
-      { text: '按客户端看教程', url: '/guide' },
+      { text: '按客户端接入', url: '/guide' },
     ],
   },
 

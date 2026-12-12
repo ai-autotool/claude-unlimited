@@ -1,10 +1,10 @@
 <!-- markdown mirror for AI / agents; HTML: https://claude-unlimited.aiautotools.com/guide/cc -->
 
-# Claude Code 插件教程：VS Code、Cursor
+# 在 VS Code、Cursor 里用 Claude Code 无限卡
 
-> **一句话答案**：Claude Code 插件在 VS Code 与 Cursor 里是同一个 Anthropic 官方扩展：先用 CC Switch 一键导入配置并启用检测，再在编辑器的扩展面板里搜「Claude Code」、认准发布者 Anthropic 装上，用的就是前面配好的那把 Key。
+> **一句话答案**：VS Code 与 Cursor 可以用 Claude Code 无限卡：先用 CC Switch 一键导入配置并启用检测，再在扩展面板搜「Claude Code」、认准发布者 Anthropic 装上；两编辑器是同一扩展（anthropic.claude-code），读的是同一把 Key。
 
-装完官方插件就能在编辑器里用本卡的模型，这页把配置和安装一次做完。
+装完官方插件就能在编辑器里用，这页把配置和安装一次做完。
 
 ## 1. 安装 CC Switch
 
@@ -106,13 +106,13 @@ Cursor 是 VS Code 的分支，同一个 Anthropic 官方插件能直接装—�
 注意：
 - 装好后的用法和 VS Code 一样：点左侧星形图标，登录方式选「使用已有的 API 配置 / API Key」。
 - 插件自带一份命令行组件，聊天面板开箱即用；要在 Cursor 的集成终端里跑 claude 命令，另外装一次 CLI，见Claude Code CLI 教程。
-- 不想装插件、只想让 Cursor 自己的补全用本卡的模型，是另一回事，填法见通用手动配置。
+- 不想装插件、只想让 Cursor 自己的补全用本卡的模型，是另一回事，填法见Cursor 无限卡：三个值怎么填。
 
 ## 常见问题
 
-### Claude Code 插件怎么配置 Claude 无限卡？
+### Claude Code 无限卡怎么在 VS Code / Cursor 里用？
 
-在管理后台换取 API Key，用 CC Switch 一键导入配置，拉一次模型列表并保存，启用后检测链路显示正常就算配好了；再到 VS Code 或 Cursor 的扩展面板装官方插件即可。
+在管理后台换取 API Key，用 CC Switch 一键导入配置，拉一次模型列表并保存，启用后检测链路显示正常；再到 VS Code 或 Cursor 的扩展面板装官方插件即可。
 
 ### VS Code 和 Cursor 用的是同一个插件吗？
 
@@ -128,6 +128,6 @@ Cursor 是 VS Code 的分支，同一个 Anthropic 官方插件能直接装—�
 
 ## 相关阅读
 
-- [Claude Code CLI 教程：终端安装与配置](cli.md)
+- [在终端用 Claude Code 无限卡：CLI 安装与环境变量](cli.md)
 - [Claude Code 教程：第一次会话之后怎么用](../knowledge/claude-code-tutorial.md)
 - [Claude Code 命令与参数速查：会话内和命令行](../knowledge/claude-code-cli-cheatsheet.md)

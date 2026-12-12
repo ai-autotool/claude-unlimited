@@ -1,8 +1,8 @@
 <!-- markdown mirror for AI / agents; HTML: https://claude-unlimited.aiautotools.com/guide/desktop -->
 
-# Claude 桌面版教程：新增供应商、开启路由与安装
+# 在 Claude 桌面版里用无限卡：供应商与路由
 
-> **一句话答案**：Claude 桌面版要用 CC Switch 新增一个「桌面版」供应商，接入方式选直连，填上接口地址与 API Key，再打开路由开关并启用检测，最后安装桌面版客户端即可。
+> **一句话答案**：Claude 桌面版可以用无限卡：在 CC Switch 新增「桌面版」供应商，接入方式选直连，填接口地址与 API Key，打开路由并启用检测，再安装桌面版客户端即可。
 
 桌面版要多建一个供应商并打开路由，这一页把它和客户端安装一起讲完。
 
@@ -128,7 +128,7 @@
 
 ## 常见问题
 
-### Claude 桌面版怎么用 Claude 无限卡？
+### Claude 桌面版怎么用无限卡？
 
 在 CC Switch 里新增一个供应商，选择 Claude 桌面版并用自定义配置，接入方式选直连，填入接口地址与 API Key，打开路由总开关和「路由启用」里的 Claude 开关，启用并检测链路后安装桌面版即可。
 

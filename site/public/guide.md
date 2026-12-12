@@ -1,8 +1,8 @@
 <!-- markdown mirror for AI / agents; HTML: https://claude-unlimited.aiautotools.com/guide -->
 
-# 使用教程
+# Claude 无限卡怎么接入：按客户端选一条路
 
-> **一句话答案**：从换取 API Key 到检测链路，选你的客户端照着做就行。Claude Code 插件、Claude Code CLI、Claude 桌面版、Codex、WorkBuddy、Cursor 各有一条完整路径，每步都有真实截图，不用先懂原理。
+> **一句话答案**：Claude 无限卡按客户端接入：从换取 API Key 到检测链路，选你的客户端照着做。Claude Code 插件、CLI、桌面版、Codex、WorkBuddy、Cursor 各有一条完整路径，每步都有真实截图。
 
 ## 选择一条路径
 

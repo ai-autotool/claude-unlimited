@@ -1,8 +1,8 @@
 <!-- markdown mirror for AI / agents; HTML: https://claude-unlimited.aiautotools.com/guide/workbuddy -->
 
-# WorkBuddy 教程：添加自定义模型并切换使用
+# 在 WorkBuddy 里用 Claude 无限卡：自定义模型三步
 
-> **一句话答案**：WorkBuddy 不用装 CC Switch——换取 API Key 后，在设置里添加自定义模型，接口地址填管理后台地址带 /v1、API Key 填 sk- 开头那把、模型名称填 claude-opus-5-5，保存后在模型列表里选中它就能用。
+> **一句话答案**：WorkBuddy 可以用 Claude 无限卡：换取 API Key 后，在设置里添加自定义模型，接口地址填管理后台地址带 /v1、API Key 填 sk- 开头那把、模型名称填 claude-opus-5-5，保存并在模型列表里选中即可；不必装 CC Switch。
 
 不用装 CC Switch、不用开路由，填三个值就能在 WorkBuddy 里用上本卡的模型。
 

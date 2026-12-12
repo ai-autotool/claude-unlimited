@@ -1,13 +1,15 @@
 ---
 layout: guide_scene
 scene: codex
-title: Codex 教程：接入 Claude 无限卡并配置模型列表
-description: Codex 接入 Claude 无限卡：装 CC Switch、换取 API Key、新增 Codex 供应商、填地址与 Key、上游格式选 Anthropic Messages、启用检测后重启 Codex。
+title: 在 Codex 里用 Claude 无限卡：上游格式与模型
+description: Codex 无限卡接入：装 CC Switch、换 API Key、新增 Codex 供应商、地址带 /v1、上游格式选 Anthropic Messages、配模型列表，启用检测后彻底重启。
 head:
   - - meta
     - property: og:title
-      content: Codex 教程：接入 Claude 无限卡并配置模型列表 · Claude 无限卡
+      content: 在 Codex 里用 Claude 无限卡：上游格式与模型
   - - meta
     - property: og:description
       content: 新增 Codex 供应商、上游格式选 Anthropic Messages、配置模型列表、开启路由，启用检测后彻底重启 Codex。
 ---
+
+<!-- route shell; body rendered by theme layout -->

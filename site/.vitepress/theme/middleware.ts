@@ -15,6 +15,7 @@ import path from 'node:path'
 import type { Plugin } from 'vite'
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public')
+const DOCS_DIR = path.resolve(process.cwd(), 'docs')
 const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -35,10 +36,22 @@ export function publicDirPlugin(): Plugin {
     name: 'cu:public-dir',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const url = (req.url || '').split('?')[0]
+        const raw = req.url || ''
+        const url = raw.split('?')[0]
         if (url.startsWith('/@') || url.startsWith('/node_modules') || url.startsWith('/__')) return next()
         const rel = decodeURIComponent(url).replace(/^\/+/, '')
         if (!rel || rel.includes('..')) return next()
+        // VitePress DEV 用 /path.md(?t=…) 当页面模块。public/ 里同路径的 Markdown
+        // 镜像（gen:md）若先被吐出，客户端拿到原文 → 404 / vite:vue 报错。
+        // docs/ 有对应源文件（含 /guide.md ↔ docs/guide/index.md）一律放给 Vite。
+        if (rel.endsWith('.md')) {
+          const docsFile = path.join(DOCS_DIR, rel)
+          if (docsFile.startsWith(DOCS_DIR) && fs.existsSync(docsFile)) return next()
+          if (!rel.endsWith('/index.md')) {
+            const asIndex = path.join(DOCS_DIR, rel.slice(0, -3), 'index.md')
+            if (asIndex.startsWith(DOCS_DIR) && fs.existsSync(asIndex)) return next()
+          }
+        }
         const file = path.join(PUBLIC_DIR, rel)
         if (!file.startsWith(PUBLIC_DIR) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return next()
         const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream'

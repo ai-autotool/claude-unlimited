@@ -1,8 +1,8 @@
 <!-- markdown mirror for AI / agents; HTML: https://claude-unlimited.aiautotools.com/guide/cursor -->
 
-# 通用手动配置：Cursor 等客户端怎么填三个值
+# Cursor 无限卡：自定义 API 三个值怎么填
 
-> **一句话答案**：任何支持自定义 API 的客户端都只要填三个值——接口地址、sk- 开头的 API Key、模型名称；Cursor 这类 OpenAI 兼容端点的地址要带 /v1，各客户端的差异见页面末尾的速查表。
+> **一句话答案**：Cursor 等支持自定义 API 的客户端可以接 Claude 无限卡：只要填接口地址（OpenAI 兼容端点带 /v1）、sk- 开头的 API Key 与模型名称；各客户端差异见页末速查表。
 
 三个值填进任何支持自定义 API 的客户端就能用，末尾附各家的填法差异速查表。
 
@@ -35,11 +35,11 @@
 
 注意：
 - 只给 Cursor 这类客户端用的：直接看上一节的三个值就够，不用装 CC Switch。
-- 拿不准自己用哪个客户端，看使用教程首页的场景列表，每个客户端都有独立的图文步骤。
+- 拿不准自己用哪个客户端，看接入指南首页的场景列表，每个客户端都有独立的图文步骤。
 
 ## 常见问题
 
-### 在 Cursor 里怎么用 Claude 无限卡？
+### Cursor 怎么用 Claude 无限卡？
 
 在 Cursor 的模型设置里添加自定义模型：接口地址填管理后台地址带 /v1、API Key 填 sk- 开头那把、模型名填 claude-opus-5-5 之类的真实 ID，保存后即可使用。
 
