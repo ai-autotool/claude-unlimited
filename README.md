@@ -4,7 +4,7 @@
 
 <!-- readme:seo:start -->
 
-关键词：claude 无限卡 / claude 无限额度 / claude api 无限 / claude无限续杯 / claude 无限续杯 / claude code 国内 / claude api 中转 / claude api key / claude 无限卡 多少钱 / claude 无限卡怎么用 / cursor无限卡 / workbuddy无限卡 / codex无限卡 / claude code无限卡 / rsxermu666 / rsxermu666.cn / claude 无限卡价格 / claude 无限卡 月卡 / opus 无限卡 / opus无限卡 / claude opus 无限卡 / opus 5.5 无限卡 / fable 无限卡 / fable无限卡 / claude fable 无限卡 / fable 5.2 无限卡 / fable 5.1 无限卡 / sonnet 无限卡 / claude 不按 token 计费 / claude 无限卡 价格 / claude 无限卡 购买 / claude 无限卡 周卡
+关键词：claude 无限卡 / claude 无限额度 / claude api 无限 / claude无限续杯 / claude 无限续杯 / claude code 国内 / claude api 中转 / claude api key / claude 无限卡 多少钱 / claude 无限卡怎么用 / claude 无限卡价格 / claude 无限卡 月卡 / opus 无限卡 / opus无限卡 / claude opus 无限卡 / opus 5.5 无限卡 / fable 无限卡 / fable无限卡 / claude fable 无限卡 / fable 5.2 无限卡 / fable 5.1 无限卡 / sonnet 无限卡 / claude 不按 token 计费 / claude 无限卡 价格 / claude 无限卡 购买 / claude 无限卡 周卡
 
 本仓库是[Claude 无限卡](https://claude-unlimited.aiautotools.com)官网的公开仓库：文档、接入教程、Claude Code 与 Claude 桌面版知识库正文，以及 VitePress 站点源码。
 
