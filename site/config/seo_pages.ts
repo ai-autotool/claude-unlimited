@@ -7,12 +7,13 @@
  */
 
 /**
- * 首页：品牌 + 续杯/中转口语别名（转化仍链定价）
+ * 首页：品牌四问主场（是什么 / 续杯别名 / 国内·中转 / 怎么用）
  *
- * 词表覆盖品牌四问：是什么（无限卡 / 无限额度）、怎么买（api 无限 / 无限续杯）、
- * 怎么用（claude code 国内 / api 中转 / api key）、多少钱（多少钱 / 价格）。
- * 「多少钱」「价格」这类词属购买意图，主场在 /pricing，这里保留是为了覆盖
- * 「Claude 无限卡多少钱」这种把品牌词和价格词捆在一起的整句搜索。
+ * 一词一主场：客户端 × 无限卡（cursor/workbuddy/codex/claude code）归各 /guide/*；
+ * 裸词 rsxermu666 归 /console；opus/fable 复合购买词归 /pricing。
+ * 这些词可在首页正文/FAQ 展示并内链出去，但不进本页 keywords，避免与深度页互抢。
+ *
+ * 「多少钱」整句保留：用户常把品牌词和价格词捆在一起搜；档位细则主场仍在 /pricing。
  */
 export const homeTags: string[] = [
   'claude 无限卡',
@@ -24,6 +25,7 @@ export const homeTags: string[] = [
   'claude api 中转',
   'claude api key',
   'claude 无限卡 多少钱',
+  'claude 无限卡怎么用',
 ]
 
 /** 套餐定价：购买意图主场（模型×产品复合词只挂这里） */

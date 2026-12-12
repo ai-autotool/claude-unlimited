@@ -1013,15 +1013,12 @@
   text-align: left;
 }
 
-/* ---------- 教程索引页（/guide）：与套餐页 / 模型页同一套轴与卡片语言 ----------
-   索引页不是阅读页，是分流页：它跟 /pricing、/models 一样是营销页外壳
-   （满宽 1140px、页头居中），场景卡也用模型页 .cu-mcard 的度量。
-   这一段的类都带 .cu-guide-index 前缀，只作用于索引页——
-   全部场景页（.cu-guide-rail）共用 .cu-guide-answer / .cu-guide-h2 等类，不受影响。
+/* ---------- 教程场景卡 + 索引页轴：与套餐页 / 模型页同一套卡片语言 ----------
+   场景卡网格供 /guide 索引与首页「买之后怎么用」共用（GuideSceneCards.vue，对标 PlanGrid）。
+   索引页专属（页头导语限宽、分组标签、接着看）仍挂 .cu-guide-index。
 
-   2026-10-21：这里原来还有一条 .cu-guide-index .cu-guide-answer（居中的结论条，
-   浅底 + 1px 边 + 圆角）。索引页的一句话答案已并入页头副标题（.cu-page__lead），
-   版式跟套餐页完全一致，所以这条规则连同那个框一起删掉了。 */
+   2026-10-21：索引页一句话答案已并入页头副标题（.cu-page__lead），
+   旧的 .cu-guide-answer 居中结论条已删。 */
 
 /* 索引页的引导语比套餐页那句长（要交代每条路径各一段），限宽一档，
    免得在 1140px 的列里摊成一行到底。仍然是居中，跟页头共用一条垂直中轴。 */
@@ -1045,7 +1042,7 @@
 
 /* 场景卡网格：抄模型页 .cu-mcards 的 auto-fill minmax(300px,1fr) + gap 1rem。
    满宽 1140px 下正好 3 列（每列 369px）；窄屏自动降 2 列 / 1 列。 */
-.cu-guide-index .cu-guide-scene-cards {
+.cu-guide-scene-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1rem;
@@ -1054,7 +1051,7 @@
 
 /* 卡片本体：抄模型页 .cu-mcard 的度量（--cu-card 底、--cu-line 边、--cu-r-md 12px、
    padding 1.15/1.25/1.2、gap .7rem、hover 上浮 3px + --cu-shadow-lift）。 */
-.cu-guide-index .cu-guide-scene-card {
+.cu-guide-scene-card {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
@@ -1068,7 +1065,7 @@
     border-color 0.3s var(--cu-ease);
 }
 
-.cu-guide-index .cu-guide-scene-card:hover {
+.cu-guide-scene-card:hover {
   transform: translateY(-3px);
   border-color: var(--cu-line-strong);
   box-shadow: var(--cu-shadow-lift);
@@ -1076,7 +1073,7 @@
 }
 
 /* 客户端名当「档位名」看：与套餐卡 .cu-tcard__name 同规格（1.2rem / 800）。 */
-.cu-guide-index .cu-guide-scene-card h3 {
+.cu-guide-scene-card h3 {
   margin: 0;
   font-size: 1.2rem;
   font-weight: 800;
@@ -1085,7 +1082,7 @@
 }
 
 /* 描述与模型卡 .cu-mcard__summary 同规格。 */
-.cu-guide-index .cu-guide-scene-card p {
+.cu-guide-scene-card p {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.75;
@@ -1094,7 +1091,7 @@
 
 /* 步数徽标与模型卡 .cu-mcard__tag 同规格；margin-top:auto 让它贴卡底，
    同一行卡片的徽标落在同一水平线上。 */
-.cu-guide-index .cu-guide-scene-card__meta {
+.cu-guide-scene-card__meta {
   align-self: flex-start;
   margin-top: auto;
   padding: 0.15rem 0.6rem;
@@ -1112,7 +1109,7 @@
    3 列时：第 1 行 3 张 + 第 2 行 1 张 + 这张跨 2 列（正好补满 3 列）；
    2 列时：这张独占一行满宽；1 列时复位成普通卡
    （否则 span 2 会撑出隐式列、横向溢出）。 */
-.cu-guide-index .cu-guide-scene-card--wide {
+.cu-guide-scene-card--wide {
   grid-column: span 2;
   flex-direction: row;
   align-items: center;
@@ -1120,26 +1117,26 @@
   column-gap: 1.25rem;
 }
 
-.cu-guide-index .cu-guide-scene-card--wide h3 {
+.cu-guide-scene-card--wide h3 {
   flex: 0 0 auto;
 }
 
-.cu-guide-index .cu-guide-scene-card--wide p {
+.cu-guide-scene-card--wide p {
   flex: 1 1 18rem;
 }
 
-.cu-guide-index .cu-guide-scene-card--wide .cu-guide-scene-card__meta {
+.cu-guide-scene-card--wide .cu-guide-scene-card__meta {
   margin-top: 0;
 }
 
 @media (max-width: 680px) {
-  .cu-guide-index .cu-guide-scene-card--wide {
+  .cu-guide-scene-card--wide {
     grid-column: auto;
     flex-direction: column;
     align-items: stretch;
   }
 
-  .cu-guide-index .cu-guide-scene-card--wide .cu-guide-scene-card__meta {
+  .cu-guide-scene-card--wide .cu-guide-scene-card__meta {
     margin-top: auto;
   }
 }

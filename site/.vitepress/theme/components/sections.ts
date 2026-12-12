@@ -19,10 +19,12 @@ export interface SectionLink {
 }
 
 export const SECTION_NAV: Record<string, SectionLink[]> = {
-  // 首页：首屏之外两段决策摘要（锚点与 index.vue 的 h2 id 一致）
+  // 首页：套餐 → 买前 FAQ → 买后路径卡 → 开通 FAQ（后两节都是 h2，与买前 FAQ 同级）
   index: [
     { id: 'plans', label: '套餐与价格' },
     { id: 'faq', label: '买之前先确认' },
+    { id: 'howto', label: 'Claude 无限卡怎么接入' },
+    { id: 'howto-faq', label: '买之后经常问' },
   ],
   models: [
     { id: 'faq', label: '关于模型' },

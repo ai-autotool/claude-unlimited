@@ -4,7 +4,7 @@
 
 <!-- readme:seo:start -->
 
-关键词：claude 无限卡 / claude 无限额度 / claude api 无限 / claude无限续杯 / claude 无限续杯 / claude code 国内 / claude api 中转 / claude api key / claude 无限卡 多少钱 / claude 无限卡价格 / claude 无限卡 月卡 / opus 无限卡 / opus无限卡 / claude opus 无限卡 / opus 5.5 无限卡 / fable 无限卡 / fable无限卡 / claude fable 无限卡 / fable 5.2 无限卡 / fable 5.1 无限卡 / sonnet 无限卡 / claude 不按 token 计费 / claude 无限卡 价格 / claude 无限卡 购买 / claude 无限卡 周卡
+关键词：claude 无限卡 / claude 无限额度 / claude api 无限 / claude无限续杯 / claude 无限续杯 / claude code 国内 / claude api 中转 / claude api key / claude 无限卡 多少钱 / claude 无限卡怎么用 / cursor无限卡 / workbuddy无限卡 / codex无限卡 / claude code无限卡 / rsxermu666 / rsxermu666.cn / claude 无限卡价格 / claude 无限卡 月卡 / opus 无限卡 / opus无限卡 / claude opus 无限卡 / opus 5.5 无限卡 / fable 无限卡 / fable无限卡 / claude fable 无限卡 / fable 5.2 无限卡 / fable 5.1 无限卡 / sonnet 无限卡 / claude 不按 token 计费 / claude 无限卡 价格 / claude 无限卡 购买 / claude 无限卡 周卡
 
 本仓库是[Claude 无限卡](https://claude-unlimited.aiautotools.com)官网的公开仓库：文档、接入教程、Claude Code 与 Claude 桌面版知识库正文，以及 VitePress 站点源码。
 
@@ -161,16 +161,23 @@ export ANTHROPIC_API_KEY="sk-..."
 </details>
 
 <details>
-<summary><strong>有效期从什么时候起算？到期会怎样？</strong></summary>
+<summary><strong>目前支持哪些客户端和工具？</strong></summary>
 
-从管理后台提取 API Key（激活）起算，按 24 小时制：商品页标注天数 × 24 小时（天卡 24 小时，周卡 7×24，月卡 30×24）。付款本身不起算；卡密未提取前不计时。
+凡是能接 Anthropic 或 OpenAI 兼容接口的都能用。站内教程已覆盖 Claude Code（CLI 与编辑器插件）、Claude 桌面版、Codex、WorkBuddy、Cursor；也可接 Trae、Cline、Roo Code、Aider、Continue、OpenCode 等，以及官方 Python / TypeScript / Go SDK。
 
 </details>
 
 <details>
-<summary><strong>单窗口、双窗口、三窗口怎么选？</strong></summary>
+<summary><strong>Cursor / WorkBuddy / Codex「无限卡」是另买的吗？</strong></summary>
 
-套餐按时长计费，不按 token 计费；档位差别主要在「同时能开几个会话窗口」。
+不是。不单独售卖「Cursor 无限卡」「WorkBuddy 无限卡」或「Codex 无限卡」——同一张 Claude 无限卡，按你用的客户端改 Base URL 与 API Key 即可接入。
+
+</details>
+
+<details>
+<summary><strong>有效期从什么时候起算？到期会怎样？</strong></summary>
+
+从管理后台提取 API Key（激活）起算，按 24 小时制：商品页标注天数 × 24 小时（天卡 24 小时，周卡 7×24，月卡 30×24）。付款本身不起算；卡密未提取前不计时。
 
 </details>
 

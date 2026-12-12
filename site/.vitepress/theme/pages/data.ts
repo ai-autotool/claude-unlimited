@@ -25,6 +25,7 @@ import {
   categoryLabels,
   categoryLeads,
   buyingQuestions,
+  afterBuyQuestions,
   pricingFaqItems,
   modelsFaqItems,
   guideFaqItems,
@@ -39,6 +40,7 @@ export {
   categoryLabels,
   faqItems,
   buyingQuestions,
+  afterBuyQuestions,
   pricingFaqItems,
   modelsFaqItems,
   guideFaqItems,
@@ -52,6 +54,9 @@ export { jsonLdGuideScene, jsonLdGuideIndex }
 
 /** 首页「买之前先确认」与 /faq 顶部同一份；全文主场仍在 /faq */
 export const featuredFaqItems = buyingQuestions
+
+/** 首页「买之后经常问」；开通全文主场在 /faq，逐步教程主场在 /guide */
+export const afterBuyFaqItems = afterBuyQuestions
 
 /** 商品（取 featured） */
 export const product = siteConfig.products.find((x) => x.id === siteConfig.featuredProductId) ?? siteConfig.products[0]
@@ -254,8 +259,8 @@ export const jsonLdHome = {
         seller: { '@id': base + '/#org' },
       },
     },
-    // 首页可见的 5 条「买之前先确认」FAQ 必须在 schema 里同源出现（与 jsonld_server.ts 同步）
-    faqPageNode(buyingQuestions),
+    // 首页可见 FAQ（买前 + 买后）必须在 schema 里同源出现（与 jsonld_server.ts 同步）
+    faqPageNode([...buyingQuestions, ...afterBuyQuestions]),
   ],
 }
 

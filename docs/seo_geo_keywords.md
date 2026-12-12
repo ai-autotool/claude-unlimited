@@ -65,7 +65,7 @@
 
 | 路由 | keywords 真源 | 说明 |
 |---|---|---|
-| `/` | `homeTags` | **已上线** |
+| `/` | `homeTags` | **已上线**（品牌四问；客户端×无限卡 / rsxermu666 不进首页 keywords，主场在 guide/console） |
 | `/pricing` | `pricingTags` | **已上线**（购买复合词主场） |
 | `/models` | `modelsTags` | **已上线**（型号 / ID；购买仍指定价） |
 | `/faq` | 全局兜底 | 不扩 keywords 堆砌；靠 FAQ JSON-LD + 问句命中 |

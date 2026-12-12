@@ -8,8 +8,25 @@ import { agencyTags } from '../config/agency'
 import { homeTags, pricingTags, modelsTags } from '../config/seo_pages'
 import { publicDirPlugin } from './theme/middleware'
 import { baiduHead, toutiaoHead, umamiHead } from './analytics_snippets'
-import { readFileSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
+
+/**
+ * Windows 上「My Documents」与「Documents」是同一目录的两种写法。
+ * Vite server.fs.allow 做字符串前缀匹配，不跟 junction；cwd 走 My Documents、
+ * @fs 请求却落在 Documents 时会 403，页面模块加载失败 → 全站 DEV 404。
+ * 两种写法都放行，从哪边起 dev 都不会踩。
+ */
+function windowsDocsFsAllow(): string[] {
+  const root = resolve('.')
+  const allow = new Set<string>([root])
+  try {
+    allow.add(realpathSync(root))
+  } catch {
+    /* ignore */
+  }
+  return [...allow]
+}
 
 /**
  * 允许用 Tailscale 域名形式打开 dev server（IP 形式本来就不做 host 校验）。
@@ -285,6 +302,8 @@ export default defineConfig({
       // 允许用局域网 IP / Tailscale IP / MagicDNS 名字打开；不加会看到 Vite 的 "This host is not allowed" 白屏。
       // IP 形式 Vite 默认放行（IP 直连不做 host 校验），域名形式必须显式列出。
       allowedHosts: [localTailscaleHost()],
+      // 见文件头 windowsDocsFsAllow：拦 Documents / My Documents 分叉导致的 @fs 403。
+      fs: { allow: windowsDocsFsAllow() },
     },
     build: {
       // 禁止把 WebP/SVG 内联成 data:（易导致裂图 / 超长属性）

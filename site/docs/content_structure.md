@@ -11,7 +11,7 @@
 
 | 页面 | 路由 | 角色 | 只回答 | 板块 |
 |---|---|---|---|---|
-| 首页 | `/` | 落地页 | 这是什么、多少钱、买前顾虑 | 首屏 → 套餐与价格（PlanGrid 摘要）→ 买之前先确认（`buyingQuestions`）→ CtaBand；卖点长文 / 四步流程 / 继续了解卡已下线，主场分别在定价页、教程、各索引页 |
+| 首页 | `/` | 落地页 | 这是什么、多少钱、买前顾虑、买后第一步分流 | 首屏 → 套餐与价格（`PlanGrid`，与 `/pricing` 同组件）→ 买之前先确认（`buyingQuestions`）→ Claude 无限卡怎么接入（`#howto`：导语 + `GuideSceneCards`，与 `/guide` 同组件）→ 买之后经常问（`#howto-faq`，与买前 FAQ 同级 h2 + `afterBuyQuestions`，默认收起）→ CtaBand；步骤正文主场在 `/guide`，品牌定义主场在 `/console`；卖点长文 / 四步流程 / 继续了解卡已下线 |
 | 套餐定价 | `/pricing` | 决策页 | 多少钱、买到什么、边界在哪、能不能退 | 档位网格 → 选套餐常问（`pricingFaqItems` 精选）；细则与限速全文主场在 `/faq` |
 | 联系我们 | `/contact` | 联系页 | 怎么找到人工、代理/商务怎么谈 | 欢迎语 → QQ 群二维码（`showWechat` 打开才并排微信）→ 适用场景 → 次要出口（助手 / 教程 / FAQ） |
 | Token 代理 | `/agency` | 招商页 | 为什么值得做代理、适合谁、怎么申请 | 为什么值得做 → 适合谁 → 申请区（左 QQ 群 CTA / 右无标题心态建议列表，进群备注「代理」）→ 页内 FAQ；**不讲拿货操作、不放代理后台外链**；对外名称「Token 代理」；keywords / FAQ 保留「rsxermu666 代理」搜索别名（裸词 `rsxermu666` 仍归 `/console`） |
@@ -78,7 +78,7 @@
 
 **落地页 / 营销页精选 FAQ**
 - 套餐摘要 — 首页 `#plans`，复用 `PlanGrid`（主场仍是 `/pricing`）
-- 页面意图精选 — 首页 / 定价 / 模型 / 教程索引底部各挂 3–4 条，id 列表在 `config/faq.ts`（`buyingQuestionIds` / `pricingFaqIds` / `modelsFaqIds` / `guideFaqIds`）；**不与** `/faq` 五分类一一对应；全文主场在 `/faq`
+- 页面意图精选 — 首页 / 定价 / 模型 / 教程索引底部各挂精选，id 列表在 `config/faq.ts`（`buyingQuestionIds` / `afterBuyQuestionIds` / `pricingFaqIds` / `modelsFaqIds` / `guideFaqIds`）；**不与** `/faq` 五分类一一对应；全文主场在 `/faq`；首页买后路径卡复用 `GuideSceneCards`（与 `/guide` 同组件、同 `guideSceneCards()`；`#howto`「Claude 无限卡怎么接入」+ 路径卡 → `#howto-faq`「买之后经常问」，两节都是营销页 h2）
 - 场景页 FAQ 独立维护，不要把 `faq.ts` 整类灌进 `/guide/<场景>`
 - 信任条 / 继续了解条 — 已下线，勿再加回
 

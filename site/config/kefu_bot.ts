@@ -105,13 +105,25 @@ export const kefuBotEntries: KefuBotEntry[] = [
     cat: 'start',
     id: 'bot-start-tools',
     keywords: [
-      '支持什么工具', '支持哪些客户端', '支持哪些工具', '客户端', '编辑器', 'agent',
-      'claude code', 'cursor', 'codex', 'workbuddy', 'trae',
-      'cline', 'roo code', 'aider', 'continue', 'opencode', '桌面版',
+      '支持什么工具', '支持哪些客户端', '支持哪些工具', '支持哪些编辑器',
+      '支持 cursor', '支持cursor', '支持 workbuddy', '支持codex',
+      '客户端和工具', '哪些工具能用', '哪些客户端能用',
     ],
     tag: '入门',
     q: '目前支持哪些客户端和工具？',
     faqId: 'cat-product-tools',
+  },
+  {
+    cat: 'start',
+    id: 'bot-start-client-card',
+    keywords: [
+      'cursor无限卡', 'cursor 无限卡', 'workbuddy无限卡', 'workbuddy 无限卡',
+      'codex无限卡', 'codex 无限卡', 'claude code无限卡', 'claude code 无限卡',
+      '桌面版无限卡', '另买', '是不是另买', '客户端卡',
+    ],
+    tag: '入门',
+    q: 'Cursor / WorkBuddy / Codex「无限卡」是另买的吗？',
+    faqId: 'cat-product-client-unlimited',
   },
   // ---------- 配置 ----------
   {
@@ -121,6 +133,50 @@ export const kefuBotEntries: KefuBotEntry[] = [
     tag: '配置',
     q: 'API Key 怎么用？',
     faqId: 'cat-setup-apikey',
+  },
+  {
+    cat: 'setup',
+    id: 'bot-howto-first',
+    keywords: [
+      '买完', '买完怎么办', '卡密下一步', '买完第一步', '第一步做什么',
+      'rsxermu666', 'rsxermu666.cn',
+    ],
+    tag: '配置',
+    q: '买完 Claude 无限卡第一步做什么？',
+    faqId: 'cat-howto-first-step',
+  },
+  {
+    cat: 'setup',
+    id: 'bot-howto-cursor',
+    keywords: [
+      'cursor怎么用', 'cursor 怎么配置', 'cursor 接入', 'cursor 配置 claude',
+      'Cursor 无限卡怎么用', '在 cursor 里用',
+    ],
+    tag: '配置',
+    q: 'Cursor 无限卡怎么用？',
+    faqId: 'cat-howto-cursor',
+  },
+  {
+    cat: 'setup',
+    id: 'bot-howto-workbuddy',
+    keywords: [
+      'workbuddy怎么用', 'workbuddy 教程', 'workbuddy 自定义模型', 'workbuddy 配置',
+      'WorkBuddy 无限卡怎么用', '在 workbuddy 里用',
+    ],
+    tag: '配置',
+    q: 'WorkBuddy 无限卡怎么用？',
+    faqId: 'cat-howto-workbuddy',
+  },
+  {
+    cat: 'setup',
+    id: 'bot-howto-pick',
+    keywords: [
+      '怎么选教程', '哪个教程', 'claude 无限卡怎么用',
+      'claude 无限卡 接入', 'claude 无限卡 使用教程', '按客户端选',
+    ],
+    tag: '配置',
+    q: '买完后该看哪条客户端教程？',
+    faqId: 'cat-howto-pick-client',
   },
   {
     cat: 'setup',

@@ -50,6 +50,11 @@ const cases: [string, string][] = [
 
   // ---- 客户端 / 命令行 ----
   ['支持哪些客户端和工具？', 'bot-start-tools'], ['支持哪些工具', 'bot-start-tools'], ['支持 cursor 吗', 'bot-start-tools'],
+  ['cursor无限卡', 'bot-start-client-card'], ['workbuddy 无限卡', 'bot-start-client-card'], ['Cursor 无限卡是另买的吗', 'bot-start-client-card'],
+  ['买完 Claude 无限卡第一步做什么？', 'bot-howto-first'], ['rsxermu666', 'bot-howto-first'], ['买完怎么办', 'bot-howto-first'],
+  ['Cursor 无限卡怎么用？', 'bot-howto-cursor'], ['cursor怎么用', 'bot-howto-cursor'],
+  ['WorkBuddy 无限卡怎么用？', 'bot-howto-workbuddy'], ['workbuddy怎么用', 'bot-howto-workbuddy'],
+  ['买完后该看哪条客户端教程？', 'bot-howto-pick'], ['claude 无限卡怎么用', 'bot-howto-pick'], ['怎么选教程', 'bot-howto-pick'],
   ['VS Code 怎么用 Claude Code？', 'bot-usage-vscode'], ['vscode 插件', 'bot-usage-vscode'], ['侧边栏插件', 'bot-usage-vscode'], ['扩展怎么装', 'bot-usage-vscode'],
   ['claude 命令找不到', 'bot-usage-command'], ['终端里输入 claude 命令没反应怎么办？', 'bot-usage-command'], ['终端里跑 claude 命令闪退？', 'bot-usage-command'],
   ['claude 窗口一闪就没', 'bot-usage-command'], ['怎么装 claude code', 'bot-usage-claudecode'], ['powershell 里找不到命令', 'bot-usage-command'],

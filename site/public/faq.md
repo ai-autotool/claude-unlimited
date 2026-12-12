@@ -2,9 +2,9 @@
 # Claude 无限卡常见问题
 
 
-> **一句话答案**：Claude 无限卡常见问题共 25 条，分商品与套餐、开通与配置、日常使用、限速与报错、安全与联系 5 类；买前最关心的 5 条摊开在页首。
+> **一句话答案**：Claude 无限卡常见问题共 30 条，分商品与套餐、开通与配置、日常使用、限速与报错、安全与联系 5 类；买前最关心的 6 条摊开在页首。
 
-共 25 条，分 5 类。
+共 30 条，分 5 类。
 
 ## 商品与套餐
 
@@ -54,9 +54,17 @@ model ID：claude-fable-5-2（最强档，编码与推理拉满，适合难任�
 
 凡是能接 Anthropic 或 OpenAI 兼容接口的都能用。站内教程已覆盖 Claude Code（CLI 与编辑器插件）、Claude 桌面版、Codex、WorkBuddy、Cursor；也可接 Trae、Cline、Roo Code、Aider、Continue、OpenCode 等，以及官方 Python / TypeScript / Go SDK。
 
-接入是改 Base URL 加 Key，不必重写业务逻辑。
+搜「Cursor 无限卡」「WorkBuddy 无限卡」「Codex 无限卡」通常就是指在这些客户端里用本卡；接入是改 Base URL 加 Key，不必重写业务逻辑。
 
 [按客户端看教程](https://claude-unlimited.aiautotools.com/guide)
+
+### Cursor / WorkBuddy / Codex「无限卡」是另买的吗？
+
+不是。不单独售卖「Cursor 无限卡」「WorkBuddy 无限卡」或「Codex 无限卡」——同一张 Claude 无限卡，按你用的客户端改 Base URL 与 API Key 即可接入。
+
+各客户端逐步截图见使用教程；买前只需确认你的工具在支持列表里。
+
+[按客户端看教程](https://claude-unlimited.aiautotools.com/guide) · [Cursor 无限卡怎么填](https://claude-unlimited.aiautotools.com/guide/cursor) · [WorkBuddy 无限卡](https://claude-unlimited.aiautotools.com/guide/workbuddy)
 
 ### 有效期从什么时候起算？到期会怎样？
 
@@ -81,18 +89,47 @@ model ID：claude-fable-5-2（最强档，编码与推理拉满，适合难任�
 
 [管理后台说明](https://claude-unlimited.aiautotools.com/console) · [按客户端接入](https://claude-unlimited.aiautotools.com/guide)
 
+### 买完 Claude 无限卡第一步做什么？
+
+先到官方管理后台 rsxermu666.cn 粘贴卡密，提取 API Key（sk- 开头）和 Base URL；提取即激活，有效期按 24 小时制起算。
+
+文档站只说明后台能做什么；兑换与日常操作在 rsxermu666.cn 完成，二者同一运营方。拿到 Key 后再按客户端选教程接入，不要跳过提 Key 直接去改配置。
+
+[管理后台说明](https://claude-unlimited.aiautotools.com/console) · [按客户端看教程](https://claude-unlimited.aiautotools.com/guide)
+
+### Cursor 无限卡怎么用？
+
+Cursor 等支持自定义 API 的客户端可以接 Claude 无限卡：填接口地址（OpenAI 兼容端点带 /v1）、sk- 开头的 API Key 与模型名称即可。
+
+逐步截图与各客户端填法差异见 Cursor 教程页。
+
+[Cursor 无限卡：三个值怎么填](https://claude-unlimited.aiautotools.com/guide/cursor)
+
+### WorkBuddy 无限卡怎么用？
+
+WorkBuddy 可以用 Claude 无限卡：换取 API Key 后，在设置里添加自定义模型，接口地址填管理后台地址带 /v1、API Key 填 sk- 开头那把、模型名称填 claude-opus-5-5，保存并选中即可；不必装 CC Switch。
+
+[WorkBuddy 无限卡教程](https://claude-unlimited.aiautotools.com/guide/workbuddy)
+
+### 买完后该看哪条客户端教程？
+
+Claude 无限卡按客户端接入：提完 Key 后只看你正在用的那一条。编辑器用 Claude Code 插件（VS Code / Cursor）看插件教程；只在终端用看 CLI；桌面版、Codex、WorkBuddy 各走对应页；已经会自己填 API 的看「其它客户端」。
+
+不必把六条都看完；使用教程索引里每条路径都有逐步截图。
+
+[教程索引：按客户端选路](https://claude-unlimited.aiautotools.com/guide) · [Claude Code 无限卡（插件）](https://claude-unlimited.aiautotools.com/guide/cc) · [Codex 无限卡](https://claude-unlimited.aiautotools.com/guide/codex)
+
 ### Base URL 结尾要不要加 /v1？
 
-Anthropic SDK 和 Claude Code：填网关根地址（不含 /v1），SDK 会自己拼 /v1/messages。
-OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy：填带 /v1 的地址。
+接 Claude 无限卡时，Base URL 是否加 /v1 取决于客户端协议：Anthropic SDK 与 Claude Code 填网关根地址（不含 /v1），SDK 会自己拼 /v1/messages；OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy 填带 /v1 的地址。
 
-大多数接入失败都是 /v1 漏填或多填。
+大多数接入失败都是 /v1 漏填或多填；拿不准时按对应客户端教程页的写法抄。
 
 ### CC Switch 是什么？必须装吗？
 
-CC Switch 是管理 Claude Code / Codex 等供应商配置的小工具（Windows / macOS），支持一键导入、拉模型列表、检测链路。
+CC Switch 是管理 Claude Code / Codex / 桌面版等供应商配置的小工具（Windows / macOS），支持一键导入、拉模型列表、检测链路。
 
-小白建议装：配一次，终端与编辑器插件一起生效。高手可跳过，直接写环境变量或 settings.json。逐步操作见教程。
+不是人人都要装：走 Claude Code / 桌面版 / Codex 且不熟手改配置时建议装；WorkBuddy 与会自己填 API 的「其它客户端」不必装。高手也可跳过，直接写环境变量或 settings.json。逐步操作见对应教程。
 
 [CC Switch 官网](https://ccswitch.io/) · [Claude Code 无限卡（插件）](https://claude-unlimited.aiautotools.com/guide/cc)
 

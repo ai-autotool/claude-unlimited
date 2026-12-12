@@ -14,7 +14,7 @@
  */
 import { contactPageDescription, siteConfig } from '../../../config/site'
 import { modelIds } from '../../../config/models'
-import { faqItems, pricingFaqItems, modelsFaqItems, buyingQuestions } from '../../../config/faq'
+import { faqItems, pricingFaqItems, modelsFaqItems, buyingQuestions, afterBuyQuestions } from '../../../config/faq'
 import { consoleFaqs } from '../../../config/console'
 import { agencyFaqs, agencyLead, agencyPageTitle } from '../../../config/agency'
 import { guidePageBySlug, guidePages } from '../../../config/guide'
@@ -139,9 +139,9 @@ const jsonLdHome = {
         seller: { '@id': BASE + '/#org' },
       },
     },
-    // 首页可见的 5 条「买之前先确认」FAQ 必须在 schema 里同源出现，
-    // 否则 Google 富摘要拿不到最高购买意图的问句。条目 = config/faq.ts 的 buyingQuestions。
-    faqPageNode(buyingQuestions),
+    // 首页可见 FAQ（买前 + 买后）必须在 schema 里同源出现。
+    // 条目 = buyingQuestions + afterBuyQuestions。
+    faqPageNode([...buyingQuestions, ...afterBuyQuestions]),
   ],
 }
 

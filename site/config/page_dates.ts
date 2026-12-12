@@ -16,8 +16,8 @@ export interface PageDate {
  * 键 = 路由（首页是 ''，其余不带前导斜杠；教程场景页是 guide/cc）。
  */
 export const pageDates: Record<string, PageDate> = {
-  // 首页：theme/index.vue + config/site.ts heroAnswer（套餐摘要 + 买前 FAQ）
-  '': { published: '2026-10-09', modified: '2026-11-05' },
+  // 首页：套餐摘要 + 买前/买后 FAQ + 教程入口
+  '': { published: '2026-10-09', modified: '2026-12-12' },
 
   pricing: { published: '2026-10-09', modified: '2026-12-01' },
   models: { published: '2026-10-12', modified: '2026-11-18' },

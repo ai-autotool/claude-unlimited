@@ -6,7 +6,7 @@
  *   /knowledge/<slug>.md  /guide/<scene>.md  /guide.md
  *
  * HTML 页在 transformHead 挂 rel=alternate type=text/markdown。
- * 首页镜像与当前可见首页同源：套餐摘要 + 买前 FAQ（不采用已回滚的「客户端+接入」结构）。
+ * 首页镜像与当前可见首页同源：套餐摘要 + 买前 FAQ + 买后路径卡 + 开通 FAQ。
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -18,7 +18,7 @@ import { pageAnswers } from '../config/page_answers'
 import { unlimitedTiers, shopUrl as purchaseUrl, planPromos, refundNotes } from '../config/plans'
 import { limits, excludes, refundWindowDays } from '../config/rules'
 import { modelIds, verifiedAt } from '../config/models'
-import { faqItems, faqCategories, categoryLabels, categoryLeads, buyingQuestions } from '../config/faq'
+import { faqItems, faqCategories, categoryLabels, categoryLeads, buyingQuestions, afterBuyQuestions } from '../config/faq'
 import { aboutPage, aboutBlocks, operator } from '../config/trust'
 import { agencyLead, agencyBenefits, agencyAudiences, agencyFaqs } from '../config/agency'
 import { consoleSteps, consoleFeatures, consoleFaqs } from '../config/console'
@@ -171,6 +171,26 @@ function homeMirror(): string {
   lines.push('## 买之前先确认', '')
   lines.push(`下单前最常问的几条；完整分类与更多细节见[常见问题](${BASE}/faq)。`, '')
   for (const it of buyingQuestions) {
+    lines.push(`### ${it.q}`, '')
+    lines.push(it.a, '')
+    if (it.links?.length) {
+      lines.push(it.links.map((l) => `[${l.text}](${l.url.startsWith('http') ? l.url : BASE + l.url})`).join(' · '), '')
+    }
+  }
+  lines.push('## Claude 无限卡怎么接入', '')
+  lines.push(
+    `买完先到 rsxermu666.cn 提 API Key，再按客户端选一条路接入。下面路径卡与[使用教程](${BASE}/guide)索引相同，逐步截图在各场景页。`,
+    '',
+  )
+  for (const c of guideSceneCards()) {
+    lines.push(`- [${c.title}](${BASE}${c.url}) — ${c.desc}（${c.meta}）`)
+  }
+  lines.push('', '## 买之后经常问', '')
+  lines.push(
+    `买完后最常问的几条；完整开通分类与更多细节见[常见问题](${BASE}/faq#cat-setup)。`,
+    '',
+  )
+  for (const it of afterBuyQuestions) {
     lines.push(`### ${it.q}`, '')
     lines.push(it.a, '')
     if (it.links?.length) {

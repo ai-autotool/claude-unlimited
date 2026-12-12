@@ -15,6 +15,8 @@ const retiredPages = knowledgeMod.retiredKnowledgePages ?? []
 const {
   faqItems,
   faqCategories,
+  buyingQuestions,
+  afterBuyQuestions,
   pricingFaqItems,
   modelsFaqItems,
   guideFaqItems,
@@ -227,8 +229,8 @@ ok(fs.existsSync(path.join(DIST, 'wechat-qr-code.png')), '缺少 wechat-qr-code.
 
 const index = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
 const count = (s, re) => (s.match(re) || []).length
-// 首页 2026-11-05：首屏 + 套餐摘要 + featured FAQ + CTA（决策材料摊开，正文主场不搬家）
-for (const key of ['cu-hero', 'cu-band', 'cu-tcard', 'cu-faq']) {
+// 首页：首屏 + 套餐摘要 + 买前 FAQ + 买后路径卡（与 /guide 同组件）+ 开通 FAQ + CTA
+for (const key of ['cu-hero', 'cu-band', 'cu-tcard', 'cu-faq', 'cu-guide-scene-cards']) {
   ok(index.includes(key), `/ : 首页缺少 ${key}`)
 }
 // 首页首屏的一句话答案（GEO）：必须是自包含结论句，被 AI 直接引用的一段。
@@ -243,17 +245,37 @@ for (const key of ['cu-hero', 'cu-band', 'cu-tcard', 'cu-faq']) {
     ok(txt.includes('不按token计费'), '/ : 首页一句话答案必须点明「不按 token 计费」')
   }
 }
-for (const id of ['plans', 'faq']) {
+for (const id of ['plans', 'faq', 'howto']) {
   ok(index.includes(`id="${id}"`), `/ : 首页缺少 #${id}`)
 }
 ok(
   count(index, /<article class="cu-tcard/g) === unlimitedTiers.length,
   `/ : 首页档位卡应有 ${unlimitedTiers.length} 张，实际 ${count(index, /<article class="cu-tcard/g)}`,
 )
+// 买前 featured 与 buyingQuestionIds 必须同批；首页可见 = 买前 + 买后
 const featuredFaqCount = faqItems.filter((x) => x.featured).length
 ok(
-  count(index, /class="cu-faq__item"/g) === featuredFaqCount,
-  `/ : 首页 featured FAQ 应有 ${featuredFaqCount} 条，实际 ${count(index, /class="cu-faq__item"/g)}`,
+  featuredFaqCount === buyingQuestions.length,
+  `/ : featured 条数（${featuredFaqCount}）应等于 buyingQuestions（${buyingQuestions.length}）`,
+)
+const homeFaqCount = buyingQuestions.length + afterBuyQuestions.length
+ok(
+  count(index, /class="cu-faq__item"/g) === homeFaqCount,
+  `/ : 首页 FAQ 应有 ${homeFaqCount} 条（买前 ${buyingQuestions.length} + 买后 ${afterBuyQuestions.length}），实际 ${count(index, /class="cu-faq__item"/g)}`,
+)
+ok(afterBuyQuestions.length >= 3, `/ : 买后 FAQ 至少 3 条，实际 ${afterBuyQuestions.length}`)
+ok(
+  count(index, /class="cu-guide-scene-card(?:\s|"|--)/g) === guideSceneCards().length,
+  `/ : 首页教程路径卡应有 ${guideSceneCards().length} 张，实际 ${count(index, /class="cu-guide-scene-card(?:\s|"|--)/g)}`,
+)
+ok(index.includes('rsxermu666'), '/ : 首页应出现品牌词 rsxermu666（买后第一步）')
+ok(index.includes('Cursor 无限卡') || index.includes('cursor 无限卡'), '/ : 首页应出现 Cursor 无限卡')
+ok(index.includes('WorkBuddy'), '/ : 首页应出现 WorkBuddy')
+ok(index.includes('id="howto-clients"'), '/ : 首页买后应有 #howto-clients 路径卡小节')
+ok(index.includes('id="howto-faq"'), '/ : 首页买后应有 #howto-faq 开通 FAQ 小节')
+ok(
+  index.indexOf('id="howto-clients"') < index.indexOf('id="howto-faq"'),
+  '/ : 首页买后应先路径卡（#howto-clients）再开通 FAQ（#howto-faq）',
 )
 // 已下线的正文板块不能再回来（卖点长文 / 四步 / 信任条 / 继续了解 / 整页索引）
 for (const gone of ['workflow', 'trust', 'continue', 'why-unlimited', 'which', 'partners', 'guide', 'models', 'knowledge'])
@@ -727,13 +749,13 @@ for (const k of knowledgeMod.knowledge) {
     for (const t of ['Organization', 'WebSite', 'Product', 'FAQPage']) {
       ok(graphTypes(homeJsonLd).includes(t), `首页 JSON-LD 缺 ${t}`)
     }
-    // 首页 FAQPage 的问句必须与页内可见的「买之前先确认」同源（config/faq.ts 的 buyingQuestions）
+    // 首页 FAQPage 问句 = 买前 + 买后，与页内两段 FaqList 同源
     const homeFaqNode = (homeJsonLd['@graph'] || []).find((x) => x['@type'] === 'FAQPage')
     if (homeFaqNode) {
       const names = (homeFaqNode.mainEntity || []).map((q) => q.name)
       ok(
-        names.length === featuredFaqCount,
-        `首页 FAQPage 问句数应与页内可见一致（${featuredFaqCount}），实际 ${names.length}`,
+        names.length === homeFaqCount,
+        `首页 FAQPage 问句数应与页内可见一致（${homeFaqCount}），实际 ${names.length}`,
       )
     }
   }

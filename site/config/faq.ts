@@ -44,7 +44,10 @@ export interface FaqItem {
   /** /faq 页锚点 */
   id: string
   cat: FaqCategory
-  /** 「买之前」精选（首页 + /faq 顶部 + README）。与 pages/data.ts 的 buyingQuestions 保持同批。 */
+  /**
+   * 「买之前」精选（首页 #faq + /faq 顶部 + README）。
+   * 与 buyingQuestionIds 保持同批；首页「买之后」用 afterBuyQuestionIds，不要打 featured。
+   */
   featured?: boolean
 }
 
@@ -133,6 +136,7 @@ model ID：claude-fable-5-2（最强档，编码与推理拉满，适合难任�
   {
     cat: 'product',
     id: 'cat-product-tools',
+    featured: true,
     keywords: [
       '工具', '支持什么工具', '客户端', '编辑器', 'agent',
       'claude code', 'cursor', 'codex', 'workbuddy', 'trae',
@@ -141,8 +145,27 @@ model ID：claude-fable-5-2（最强档，编码与推理拉满，适合难任�
     q: '目前支持哪些客户端和工具？',
     a: `凡是能接 Anthropic 或 OpenAI 兼容接口的都能用。站内教程已覆盖 Claude Code（CLI 与编辑器插件）、Claude 桌面版、Codex、WorkBuddy、Cursor；也可接 Trae、Cline、Roo Code、Aider、Continue、OpenCode 等，以及官方 Python / TypeScript / Go SDK。
 
-接入是改 Base URL 加 Key，不必重写业务逻辑。`,
+搜「Cursor 无限卡」「WorkBuddy 无限卡」「Codex 无限卡」通常就是指在这些客户端里用本卡；接入是改 Base URL 加 Key，不必重写业务逻辑。`,
     links: [{ text: '按客户端看教程', url: '/guide' }],
+  },
+  {
+    cat: 'product',
+    id: 'cat-product-client-unlimited',
+    featured: true,
+    keywords: [
+      'cursor无限卡', 'cursor 无限卡', 'workbuddy无限卡', 'workbuddy 无限卡',
+      'codex无限卡', 'codex 无限卡', 'claude code无限卡', 'claude code 无限卡',
+      '桌面版无限卡', '另买', '是不是另买', '客户端卡',
+    ],
+    q: 'Cursor / WorkBuddy / Codex「无限卡」是另买的吗？',
+    a: `不是。不单独售卖「Cursor 无限卡」「WorkBuddy 无限卡」或「Codex 无限卡」——同一张 Claude 无限卡，按你用的客户端改 Base URL 与 API Key 即可接入。
+
+各客户端逐步截图见使用教程；买前只需确认你的工具在支持列表里。`,
+    links: [
+      { text: '按客户端看教程', url: '/guide' },
+      { text: 'Cursor 无限卡怎么填', url: '/guide/cursor' },
+      { text: 'WorkBuddy 无限卡', url: '/guide/workbuddy' },
+    ],
   },
   {
     cat: 'product',
@@ -178,13 +201,70 @@ model ID：claude-fable-5-2（最强档，编码与推理拉满，适合难任�
   },
   {
     cat: 'setup',
+    id: 'cat-howto-first-step',
+    keywords: [
+      '买完', '买完怎么办', '卡密下一步', '买完第一步', '第一步做什么',
+      'rsxermu666', 'rsxermu666.cn',
+    ],
+    q: '买完 Claude 无限卡第一步做什么？',
+    a: `先到官方管理后台 rsxermu666.cn 粘贴卡密，提取 API Key（sk- 开头）和 Base URL；提取即激活，有效期按 24 小时制起算。
+
+文档站只说明后台能做什么；兑换与日常操作在 rsxermu666.cn 完成，二者同一运营方。拿到 Key 后再按客户端选教程接入，不要跳过提 Key 直接去改配置。`,
+    links: [
+      { text: '管理后台说明', url: '/console' },
+      { text: '按客户端看教程', url: '/guide' },
+    ],
+  },
+  {
+    cat: 'setup',
+    id: 'cat-howto-cursor',
+    keywords: [
+      'cursor怎么用', 'cursor 怎么配置', 'cursor 接入', 'cursor 配置 claude',
+      'cursor怎么配', '在 cursor 里用',
+    ],
+    q: 'Cursor 无限卡怎么用？',
+    a: `Cursor 等支持自定义 API 的客户端可以接 Claude 无限卡：填接口地址（OpenAI 兼容端点带 /v1）、sk- 开头的 API Key 与模型名称即可。
+
+逐步截图与各客户端填法差异见 Cursor 教程页。`,
+    links: [{ text: 'Cursor 无限卡：三个值怎么填', url: '/guide/cursor' }],
+  },
+  {
+    cat: 'setup',
+    id: 'cat-howto-workbuddy',
+    keywords: [
+      'workbuddy怎么用', 'workbuddy 教程', 'workbuddy 自定义模型', 'workbuddy 配置',
+      'workbuddy怎么配', '在 workbuddy 里用',
+    ],
+    q: 'WorkBuddy 无限卡怎么用？',
+    a: `WorkBuddy 可以用 Claude 无限卡：换取 API Key 后，在设置里添加自定义模型，接口地址填管理后台地址带 /v1、API Key 填 sk- 开头那把、模型名称填 claude-opus-5-5，保存并选中即可；不必装 CC Switch。`,
+    links: [{ text: 'WorkBuddy 无限卡教程', url: '/guide/workbuddy' }],
+  },
+  {
+    cat: 'setup',
+    id: 'cat-howto-pick-client',
+    keywords: [
+      '怎么选教程', '哪个教程', 'claude 无限卡怎么用',
+      'claude 无限卡 接入', 'claude 无限卡 使用教程', '按客户端选',
+      '桌面版怎么配', 'codex怎么配', '买完看哪篇',
+    ],
+    q: '买完后该看哪条客户端教程？',
+    a: `Claude 无限卡按客户端接入：提完 Key 后只看你正在用的那一条。编辑器用 Claude Code 插件（VS Code / Cursor）看插件教程；只在终端用看 CLI；桌面版、Codex、WorkBuddy 各走对应页；已经会自己填 API 的看「其它客户端」。
+
+不必把六条都看完；使用教程索引里每条路径都有逐步截图。`,
+    links: [
+      { text: '教程索引：按客户端选路', url: '/guide' },
+      { text: 'Claude Code 无限卡（插件）', url: '/guide/cc' },
+      { text: 'Codex 无限卡', url: '/guide/codex' },
+    ],
+  },
+  {
+    cat: 'setup',
     id: 'cat-usage-baseurl',
     keywords: ['base url', 'baseurl', 'url', '接口地址', '填什么', '怎么填', '配置', '结尾要加 /v1 吗', '要加 /v1 吗'],
     q: 'Base URL 结尾要不要加 /v1？',
-    a: `Anthropic SDK 和 Claude Code：填网关根地址（不含 /v1），SDK 会自己拼 /v1/messages。
-OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy：填带 /v1 的地址。
+    a: `接 Claude 无限卡时，Base URL 是否加 /v1 取决于客户端协议：Anthropic SDK 与 Claude Code 填网关根地址（不含 /v1），SDK 会自己拼 /v1/messages；OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy 填带 /v1 的地址。
 
-大多数接入失败都是 /v1 漏填或多填。`,
+大多数接入失败都是 /v1 漏填或多填；拿不准时按对应客户端教程页的写法抄。`,
     code: [
       '# Anthropic SDK / Claude Code：不带 /v1',
       'ANTHROPIC_BASE_URL=<网关根地址>',
@@ -200,9 +280,9 @@ OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy：填带 /v1 的地址。
     id: 'cat-setup-ccswitch',
     keywords: ['ccswitch', 'cc switch', 'cc是什么', 'cc switch 介绍', '配置软件', '配置工具', '必须装吗'],
     q: 'CC Switch 是什么？必须装吗？',
-    a: `CC Switch 是管理 Claude Code / Codex 等供应商配置的小工具（Windows / macOS），支持一键导入、拉模型列表、检测链路。
+    a: `CC Switch 是管理 Claude Code / Codex / 桌面版等供应商配置的小工具（Windows / macOS），支持一键导入、拉模型列表、检测链路。
 
-小白建议装：配一次，终端与编辑器插件一起生效。高手可跳过，直接写环境变量或 settings.json。逐步操作见教程。`,
+不是人人都要装：走 Claude Code / 桌面版 / Codex 且不熟手改配置时建议装；WorkBuddy 与会自己填 API 的「其它客户端」不必装。高手也可跳过，直接写环境变量或 settings.json。逐步操作见对应教程。`,
     links: [
       { text: 'CC Switch 官网', url: partnerUrl('ccswitch') || 'https://ccswitch.io/', external: true },
       { text: 'Claude Code 无限卡（插件）', url: '/guide/cc' },
@@ -296,7 +376,6 @@ OpenAI SDK、LangChain、LiteLLM、Cursor、WorkBuddy：填带 /v1 的地址。
   {
     cat: 'limits',
     id: 'cat-limits-speed',
-    featured: true,
     keywords: [
       '限速', '速率', '并发', '限制', '公平使用', 'fair use', '多少并发', '上限',
       '单窗口', '双窗口', '三窗口', '怎么选', '几个窗口', '多开', '子代理',
@@ -430,10 +509,23 @@ export function faqByIds(ids: readonly string[]): FaqItem[] {
  */
 export const buyingQuestionIds = [
   'cat-product-opus-fable-card',
+  'cat-product-client-unlimited',
+  'cat-product-tools',
   'cat-product-unlimited',
   'cat-product-period',
-  'cat-limits-speed',
   'cat-product-refund',
+] as const
+
+/**
+ * 首页「买之后经常问」：路径卡已承担「点进哪个客户端」，
+ * 导语对标「买之前」：买完后最常问的几条 + 链到 /faq#cat-setup；条目仍是提 Key → /v1 → 工具 → 连不上。
+ * 「该看哪条教程」留在 /faq（与路径卡重复，不抢首页）；逐步截图主场在 /guide。
+ */
+export const afterBuyQuestionIds = [
+  'cat-howto-first-step',
+  'cat-usage-baseurl',
+  'cat-setup-ccswitch',
+  'cat-setup-connect',
 ] as const
 
 export const pricingFaqIds = [
@@ -459,6 +551,7 @@ export const guideFaqIds = [
 ] as const
 
 export const buyingQuestions = faqByIds(buyingQuestionIds)
+export const afterBuyQuestions = faqByIds(afterBuyQuestionIds)
 export const pricingFaqItems = faqByIds(pricingFaqIds)
 export const modelsFaqItems = faqByIds(modelsFaqIds)
 export const guideFaqItems = faqByIds(guideFaqIds)

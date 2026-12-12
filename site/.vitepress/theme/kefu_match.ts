@@ -130,6 +130,8 @@ export function matchKefu(entries: KbEntry[], raw: string): KbEntry | null {
     return Math.max(0, ...pool.map((p) => p.length - [...new Set(p)].filter((ch) => charSet.has(ch)).length))
   }
 
+  // 与 kefu_items.fingerprint 同口径：去空白与标点后再比，否则带「？」/「/」的标题永远走不进 exact
+  const nFp = flat(n).replace(/[^a-z0-9一-鿿]/g, '')
   const scored: Scored[] = []
   for (const e of entries) {
     const spec = specificity(e)
@@ -137,7 +139,7 @@ export function matchKefu(entries: KbEntry[], raw: string): KbEntry | null {
     /** 覆盖面守门：问句超过 3 个词元、这条只认得 1 个时不参选（泛词与标题通道豁免） */
     const coveredEnough = nTokens.size <= 3 || cov >= 0.4
     // 精确标题：问句就是这条语料的 q，分数最高，抢在所有含子串的通道前
-    if (e.qFp === n) {
+    if (e.qFp === nFp) {
       scored.push({ e, channel: 'exact', score: 1.15, kwSpec: 0, spec, cov: 1 })
       continue
     }

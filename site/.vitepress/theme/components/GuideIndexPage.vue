@@ -16,13 +16,14 @@ import { computed, onMounted } from 'vue'
 import PageShell from './PageShell.vue'
 import JsonLd from './JsonLd.vue'
 import FaqList from './FaqList.vue'
+import GuideSceneCards from './GuideSceneCards.vue'
 import CtaBand from './CtaBand.vue'
 import { guideIndex, guideSceneCards, guideLegacyAnchors } from '../../../config/guide'
 import { partnerUrl } from '../../../config/site'
 import { jsonLdGuideIndex, guideFaqItems } from '../pages/data'
 
 const index = guideIndex
-const cards = computed(() => guideSceneCards())
+const cardCount = computed(() => guideSceneCards().length)
 
 /** 旧锚点兼容：/guide#models 这类老链接跳到新场景页的同名小节 */
 onMounted(() => {
@@ -41,21 +42,9 @@ onMounted(() => {
        2026-10-21 起合并成页头副标题，版式跟套餐页一致（居中、限宽、无框），
        同一句话同时喂 llms-full.txt 与 JSON-LD 的 description。 -->
   <PageShell slug="/guide" :title="index.title" :lead="index.answer" :eyebrow="index.eyebrow">
-    <h2 id="pick-client" class="cu-guide-index__label">{{ cards.length }} 条路径</h2>
+    <h2 id="pick-client" class="cu-guide-index__label">{{ cardCount }} 条路径</h2>
 
-    <div class="cu-guide-scene-cards">
-      <a
-        v-for="c in cards"
-        :key="c.id"
-        class="cu-guide-scene-card"
-        :class="{ 'cu-guide-scene-card--wide': c.wide }"
-        :href="c.url"
-      >
-        <h3>{{ c.title }}</h3>
-        <p>{{ c.desc }}</p>
-        <small class="cu-guide-scene-card__meta">{{ c.meta }}</small>
-      </a>
-    </div>
+    <GuideSceneCards />
 
     <h2 id="faq">选路径常问</h2>
     <p>
