@@ -17,7 +17,7 @@ head:
 
 # Claude 提示用量上限：分清是哪个计量器
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-usage-limit-reached](https://claude-unlimited.aiautotools.com/knowledge/claude-code-usage-limit-reached) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-usage-limit-reached](https://claude-unlimited.aiautotools.com/knowledge/claude-code-usage-limit-reached) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：看到「用量上限」先看消息来自哪个计量器，一共 4 类。订阅的会话 / 周 / Opus 窗口按计划时间重置，没法修；控制台的指定消费上限与预付余额不足不是 bug，只能改设置或充值；括号里写着「not your usage limit」的是服务端临时限流，等 1 分钟续跑。最常见的触发是选了默认 1M 窗口的模型变体，在 `/model` 里选非 1M 变体，或设 `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`。`/status` 显示当前是订阅还是 Key 在计费，是排查这类问题的第一步。
 

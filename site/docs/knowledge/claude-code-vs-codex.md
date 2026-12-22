@@ -16,7 +16,7 @@ head:
 
 # Claude Code 与 Codex CLI 怎么选
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-vs-codex](https://claude-unlimited.aiautotools.com/knowledge/claude-code-vs-codex) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-vs-codex](https://claude-unlimited.aiautotools.com/knowledge/claude-code-vs-codex) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：三者是同一种形状的终端 agent——读仓库、提计划、改文件、跑测试、迭代。真正的差别在底下这 3 项：模型（Claude 独占 / OpenAI 独占 / 任意）、计费（订阅 / API / 按量）和扩展面（Claude Code 的子代理、hooks、技能、插件最全）。Codex 是 OpenAI 的开源终端 agent（`npm install -g @openai/codex`），沙箱分 read-only、workspace-write 和完全访问 3 档。先按这 3 项筛，再在自己的仓库上各试一天。
 

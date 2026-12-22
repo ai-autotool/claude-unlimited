@@ -17,7 +17,7 @@ head:
 
 # 为什么 Agent 比聊天更烧 token
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/why-agents-cost-more-tokens](https://claude-unlimited.aiautotools.com/knowledge/why-agents-cost-more-tokens) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/why-agents-cost-more-tokens](https://claude-unlimited.aiautotools.com/knowledge/why-agents-cost-more-tokens) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：API 是无状态的，每一轮都要把整段对话重发一次。N 轮对话每轮约 T 个 token，累计输入 token 约为 N²T/2 而不是 NT——会话长度翻倍，输入账单约翻四倍。这就是「十分钟很便宜、一小时后吓人」的原因。
 

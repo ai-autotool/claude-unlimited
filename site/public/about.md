@@ -8,7 +8,7 @@
 
 - **定位**：独立的第三方 API 网关，把 Claude 模型调用按订阅期打包售卖。模型能力归 Anthropic，本站只提供调用通道与额度分发。
 - **交付**：购买与支付在第三方发卡站完成；卡密兑换、提取 API Key、查用量在 [rsxermu666.cn 管理后台](https://claude-unlimited.aiautotools.com/console)。本站只做介绍与答疑，不处理支付、不托管资金。
-- **实体**：文档站、管理后台 rsxermu666.cn 与公开源码仓库属同一运营体系（JSON-LD Organization.sameAs 互指）。源码：[github.com/autotoolai/claude-unlimited](https://github.com/autotoolai/claude-unlimited)。运营主体名称未对外公示时不编造。
+- **实体**：文档站、管理后台 rsxermu666.cn 与公开源码仓库属同一运营体系（JSON-LD Organization.sameAs 互指）。源码：[github.com/ai-autotool/claude-unlimited](https://github.com/ai-autotool/claude-unlimited)。运营主体名称未对外公示时不编造。
 - **边界**：面向个人开发。生产环境流量、超范围压测、二次转卖、Anthropic 官方服务不在范围内。档位与退款细则见[套餐定价](https://claude-unlimited.aiautotools.com/pricing)。
 
 ## 服务条款

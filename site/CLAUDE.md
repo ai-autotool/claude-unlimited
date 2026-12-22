@@ -25,7 +25,7 @@ Claude 无限卡官网（VitePress）。数据源在 `config/`，正文在 `docs
 
 **仓库根 README**
 - 仓库根 `README.md` 的清单区块（精选知识库、教程索引、定价导流句、精选 FAQ）由 `scripts/gen_readme_index.ts` 从 `config/` 生成，哨兵是 `<!-- readme:xxx:start -->` / `<!-- readme:xxx:end -->`。**不要手改哨兵之间的内容**，改数据源后跑 `npm run gen:readme`。知识库区块只输出 `featured: true` 的文章。
-- README 定位是**文档/源码仓**：禁止价目表、`catfk.com` 购买链、QQ 群号/二维码、购买意图「关键词：」堆砌；`gen_readme_index.ts` 带禁词门禁。官网转化靠首屏链接栏与带 UTM 的深链。
+- README 定位是**文档/源码仓**：禁止价目表、`catfk.com` 购买链、QQ 群号/二维码、「立即购买」、购买意图「关键词：」堆砌；仓面不挂套餐 CTA / 售后群；`gen_readme_index.ts` 带禁词门禁。官网转化靠首屏「官网 / 教程 / 知识库」链接与带 UTM 的深链，不靠仓内收银话术。
 - README 手写区允许版本号（Node 20 / Python 3.12）与流程序数（第一步 / 三步），禁止「多少篇 / 多少条 / 多少步 / 多少处」。CI 跑 `npm run check:readme`，改了 `config/` 没重生成就红。
 
 **文件命名**

@@ -14,7 +14,7 @@
 
 三件事决定一切：
 
-1. **GitHub 实体链彻底断了，不是「私有」，是「账号被封」。** `autotoolai` 这个 GitHub 账号已被**停用（suspended）**：API 直接返回 `403 Sorry. Your account was suspended`。因此 `github.com/autotoolai/claude-unlimited` 对所有爬虫是 404，`autotoolai` 这个用户名本身也不存在了。仓库**内容**还在（`git ls-remote` 用 `futianren` 的令牌能拉到 29 个 ref），但**那个 URL 永久不会公开**。Organization 的 `sameAs`、README 的 5 个徽章、llms.txt 的「源码与文档」事实点、`/about` 的「源码公开 MIT 许可」声明，全部指向一个不存在的地址。
+1. **GitHub 实体链彻底断了，不是「私有」，是「账号被封」。** `autotoolai` 这个 GitHub 账号已被**停用（suspended）**：API 直接返回 `403 Sorry. Your account was suspended`。因此 `github.com/ai-autotool/claude-unlimited` 对所有爬虫是 404，`autotoolai` 这个用户名本身也不存在了。仓库**内容**还在（`git ls-remote` 用 `futianren` 的令牌能拉到 29 个 ref），但**那个 URL 永久不会公开**。Organization 的 `sameAs`、README 的 5 个徽章、llms.txt 的「源码与文档」事实点、`/about` 的「源码公开 MIT 许可」声明，全部指向一个不存在的地址。
 2. **第二个实体锚点同样不可用**：`sameAs` 的另一项 `rsxermu666.cn` 虽是管理后台，但它是**发卡与 Key 兑换系统**，不是内容实体，AI 不会把它当「Claude 无限卡」的内容锚点。等于 Organization 的 `sameAs` 有效项为 0。
 3. **页面没有可被提取的答案层**：17/45 页无日期、19/45 页无 `author`、11 个页面 H1 后开场只有 33–56 字、首页标题仅 15 字、主题簇只有 1 个且无 pillar。
 
@@ -45,7 +45,7 @@ fatal: unable to access '.../claude-unlimited.git/': The requested URL returned 
 而用 `futianren` 的令牌：
 
 ```
-git ls-remote https://github.com/autotoolai/claude-unlimited.git
+git ls-remote https://github.com/ai-autotool/claude-unlimited.git
   fedb716caad2f1503d1fc8537a6aa824d8559a4c  HEAD
   fedb716caad2f1503d1fc8537a6aa824d8559a4c  refs/heads/master
   ... 29 refs（incl. refs/pull/1..9）
@@ -57,11 +57,11 @@ git ls-remote https://github.com/autotoolai/claude-unlimited.git
 
 | 入口 | 匿名结果 |
 |---|---|
-| `https://github.com/autotoolai/claude-unlimited` | **404** |
-| `https://api.github.com/repos/autotoolai/claude-unlimited` | **404** |
+| `https://github.com/ai-autotool/claude-unlimited` | **404** |
+| `https://api.github.com/repos/ai-autotool/claude-unlimited` | **404** |
 | `https://api.github.com/users/autotoolai` | **404**（账号本身不存在） |
-| `https://raw.githubusercontent.com/autotoolai/claude-unlimited/master/README.md` | **404** |
-| `https://codeload.github.com/autotoolai/claude-unlimited/tar.gz/...` | **404** |
+| `https://raw.githubusercontent.com/ai-autotool/claude-unlimited/master/README.md` | **404** |
+| `https://codeload.github.com/ai-autotool/claude-unlimited/tar.gz/...` | **404** |
 | `https://autotoolai.github.io/claude-unlimited/` | **404** |
 | `https://github.com/futianren/claude-unlimited-site` | **404**（私有） |
 | `https://github.com/futianren/RSSHub` | **200**（对照：同一账号的公开库正常） |
@@ -72,9 +72,9 @@ git ls-remote https://github.com/autotoolai/claude-unlimited.git
 ### 1.3 这个错误一直没被发现的原因
 
 - `git push --dry-run origin master` 返回 `Everything up-to-date`——推送本身**能过**，所以日常开发感觉一切正常。
-- `gh api repos/autotoolai/claude-unlimited` 返回 404，但**404 和「私有仓库无权访问」在 API 里长得一样**，容易被误读成「仓库是私有的，等它公开就行」。
+- `gh api repos/ai-autotool/claude-unlimited` 返回 404，但**404 和「私有仓库无权访问」在 API 里长得一样**，容易被误读成「仓库是私有的，等它公开就行」。
 - Wayback Machine 对 `github.com/autotoolai*` **零快照**——这个地址从来没被公开爬取过，「等它被收录」是一个永远无法达成的等待。
-- 2026-11-21 那轮台账里记的「Bing `site:github.com/autotoolai/claude-unlimited` 只 2 条：`/security` 与 `docs/social-preview.png`」——**现在已 0 条**。当时还能抓到 2 条，说明那个账号当时**还没被封**，是之后才被停用的。
+- 2026-11-21 那轮台账里记的「Bing `site:github.com/ai-autotool/claude-unlimited` 只 2 条：`/security` 与 `docs/social-preview.png`」——**现在已 0 条**。当时还能抓到 2 条，说明那个账号当时**还没被封**，是之后才被停用的。
 
 ### 1.4 连带发现
 
@@ -161,7 +161,7 @@ git ls-remote https://github.com/autotoolai/claude-unlimited.git
 | Bing | `opus无限卡` | 前 10 是 Anthropic 官方 Opus 页、opus.ai、百度百科、竞品横评，**官网不在** |
 | 360 | `site:claude-unlimited.aiautotools.com` | **0 结果** |
 | 百度 | 品牌词 | 抓取被 302 拦截，本轮无法复核；上一轮记为「第 3 位」 |
-| 百度 | `site:github.com/autotoolai/claude-unlimited` | 上一轮 0 结果，本轮账号已停用，仍 0 |
+| 百度 | `site:github.com/ai-autotool/claude-unlimited` | 上一轮 0 结果，本轮账号已停用，仍 0 |
 
 ### 2.5 内容与结构体检（本地构建产物，45 页）
 
@@ -224,7 +224,7 @@ git ls-remote https://github.com/autotoolai/claude-unlimited.git
 | # | 动作 | 说明 | 验收 |
 |---|---|---|---|
 | **A1** | **在 `futianren` 账号下建公开仓 `claude-unlimited`**，把当前 master 历史整体推上去 | `autotoolai` 账号已被停用且**不可恢复**（GitHub 对封禁账号的申诉结果不可控），继续等它「恢复」是死路。`futianren` 有 `repo` scope、`delete_repo` scope，是唯一可用的 owner | 网页 200 + API 200 + `private: false` |
-| **A2** | **改 `site/config/site.ts` 的 `sourceRepo`（owner/repo/url 三处）指向新公开仓** | 这是 `sameAs`、llms.txt 事实点、`/about` 实体卡的共同上游。改一处，全站跟着改 | `grep -rn 'autotoolai/claude-unlimited'` 全仓只剩历史文档提及 |
+| **A2** | **改 `site/config/site.ts` 的 `sourceRepo`（owner/repo/url 三处）指向新公开仓** | 这是 `sameAs`、llms.txt 事实点、`/about` 实体卡的共同上游。改一处，全站跟着改 | `grep -rn 'ai-autotool/claude-unlimited'` 全仓只剩历史文档提及 |
 | **A3** | **改仓库根 README 的 5 个手写徽章**（CI / Stars / Forks / Release / 讨论区链接） | `gen_readme_index` 管不到手写徽章，必须手改 | 徽章全部指向新仓 |
 | **A4** | **重推历史，保留 release 与 tag** | 第一轮建过 v1.0.0 release；`filter-branch` 后旧 SHA 失效（见记忆 `claude-unlimited-public-repo-rewrite`）。需要确认 release/tag 是否需要重建 | `git ls-remote --tags` 非空；release 页面 200 |
 | **A5** | **`sameAs` 扩到 ≥3 项可抓取锚点**：新公开仓 + GitHub 仓库主页 + 至少一个**内容型站外页**（知乎/掘金专栏，P2 建） | 现在的 `rsxermu666.cn` 是兑换后台，不是内容实体，不算有效锚点 | `sameAs` 每项匿名访问 200 且有正文 |
@@ -301,7 +301,7 @@ git ls-remote https://github.com/autotoolai/claude-unlimited.git
 
 | 阶段 | 做什么 | 验收指标 |
 |---|---|---|
-| 第 1 周 | **P0-A 实体链**：密钥扫描 → 建公开仓 → 推历史与 release → 改 `sourceRepo` + README 徽章 → `sameAs` 扩锚点 → Organization 全站 → CI 迁移 → ICP 备案 | 网页/API 200 且 `private:false`；全仓无 `autotoolai/claude-unlimited` 活链接；45/45 页含 Organization；Actions 有 run |
+| 第 1 周 | **P0-A 实体链**：密钥扫描 → 建公开仓 → 推历史与 release → 改 `sourceRepo` + README 徽章 → `sameAs` 扩锚点 → Organization 全站 → CI 迁移 → ICP 备案 | 网页/API 200 且 `private:false`；全仓无 `ai-autotool/claude-unlimited` 活链接；45/45 页含 Organization；Actions 有 run |
 | 第 2–3 周 | **P0-B 答案层**：首页/定价/模型标题、6 页答案胶囊、45 页日期、Person 作者、11 页开场重写、og 对齐 | 45/45 有 dateModified + author；全部页面开场 ≥60 字 |
 | 第 4 周 | **P0-C 检索面**：去重、孤儿页、词位冲突、营销页 md 镜像、旧 301 导流 | 零孤儿页、无重复产物、`/pricing` 与 `/models` 展现上升 |
 | 第 5–8 周 | **P1 主题权威**：3 个 pillar + 3–5 篇新文 + Offer/Person/HowTo 补齐 + AI 发现端点 | `geo authority` ≥65、簇数 ≥3、有 pillar；schema ≥11；ai_discovery ≥2 |

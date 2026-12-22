@@ -17,7 +17,7 @@ head:
 
 # Claude Code 连接中断、等待 API 响应怎么处理
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-connection-lost](https://claude-unlimited.aiautotools.com/knowledge/claude-code-connection-lost) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-connection-lost](https://claude-unlimited.aiautotools.com/knowledge/claude-code-connection-lost) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：用 curl 打端点做两分钟自查——一秒内返回 401 说明网络通路正常、问题在上游或客户端；超时或 SSL 错误说明问题在你这一侧。「Waiting for API response · check your network」经常冤枉自己的网络，真正难受的是指数退避的等待时间，调低首字节超时能明显改善体感。
 

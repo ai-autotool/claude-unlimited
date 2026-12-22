@@ -16,7 +16,7 @@ head:
 
 # 按任务选模型：Opus、Sonnet、Haiku 怎么选
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/choose-claude-model](https://claude-unlimited.aiautotools.com/knowledge/choose-claude-model) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/choose-claude-model](https://claude-unlimited.aiautotools.com/knowledge/choose-claude-model) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：Claude 的模型分 4 档——Haiku 5.5、Sonnet 5.5、Opus 5.5、Fable 5.2，是同一家族在「能力 vs 成本」曲线上的 4 个点位。Haiku 5.5 用于高并发、简单判断、延迟敏感的工作（输入低至 $0.10/MTok）；Sonnet 5.5 是编码和大多数生产任务的默认档（$2/$10 每百万 token）；Opus 5.5 用于长时间运行的 agent 编码与知识工作（$4/$20）；Fable 5.2 用于最苛刻的推理与长周期 agent 任务（$8/$40）。一个习惯就能砍掉最多的花费：从比你直觉高一档的模型开始，只有质量真的不够才升级，成功率提升的收益远大于全面升档的成本。
 

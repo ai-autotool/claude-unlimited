@@ -16,7 +16,7 @@ head:
 
 # Claude Code 权限模式有哪些
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-permission-modes](https://claude-unlimited.aiautotools.com/knowledge/claude-code-permission-modes) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-permission-modes](https://claude-unlimited.aiautotools.com/knowledge/claude-code-permission-modes) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：Claude Code 有 6 种权限模式——default、acceptEdits、plan、auto、dontAsk、bypassPermissions，它们决定「哪些动作要问你」。default 在界面上叫 Manual（也接受 manual 作别名），acceptEdits 自动接受文件编辑与 mkdir/touch/mv/cp 这类常见文件操作，plan 只读探索（auto 可用时分类器放行的命令也能跑），auto 由后台分类器判断动作是否对齐你的请求，dontAsk 把所有会触发询问的调用直接拒绝，bypassPermissions 跳过常规审批但仍保留「没有任何模式会自动批准」的那部分保护。无人值守的长时间任务用 auto 加 `--permission-prompts none` 最稳，再用 `--max-turns 30` 兜住失控循环；跳过权限只在容器或一次性沙箱里做。
 

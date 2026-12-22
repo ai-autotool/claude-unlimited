@@ -17,7 +17,7 @@ head:
 
 # CLAUDE.md 怎么写：写什么、放哪
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-md-guide](https://claude-unlimited.aiautotools.com/knowledge/claude-md-guide) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-md-guide](https://claude-unlimited.aiautotools.com/knowledge/claude-md-guide) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：CLAUDE.md 是每次会话都读入上下文的纯文本说明书，放构建与测试命令、代码约定、架构边界、工作流规则；官方建议单文件控制在 200 行以内。Claude Code 2.1.277 起，当项目里没有任何符合条件的 CLAUDE.md 时会回退读 AGENTS.md；想在 /config 里把「项目指引」改成两者都读，选 claude-md-and-agents-md。CLAUDE.md 是指令不是配置——写进去的规则会被遵守，但不会被强制执行。
 

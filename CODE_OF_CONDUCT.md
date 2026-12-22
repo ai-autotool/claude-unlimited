@@ -37,7 +37,7 @@
 
 ## 冲突时的处理
 
-如果你觉得某次处理不当，请[开一个 issue](https://github.com/autotoolai/claude-unlimited/issues)说明情况。如果该 issue 也涉及被举报的当事人，请换一个沟通渠道联系运营方，以免问题复杂化。
+如果你觉得某次处理不当，请[开一个 issue](https://github.com/ai-autotool/claude-unlimited/issues)说明情况。如果该 issue 也涉及被举报的当事人，请换一个沟通渠道联系运营方，以免问题复杂化。
 
 ## 依据
 

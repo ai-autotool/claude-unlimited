@@ -120,7 +120,7 @@ markdown 编译成 `<template><div>…</div></template>` 并用 inline 渲染模
 | 正式域名 | https://claude-unlimited.aiautotools.com（自有域名 `aiautotools.com` 的子域；注册商阿里云，DNS 与 Pages 托管在 Cloudflare） |
 | 备用地址 | https://claude-unlimited-site.pages.dev（Pages 默认域，仍可访问，不做 SEO） |
 | 部署凭据 | 本机环境变量 `CLOUDFLARE_API_TOKEN`（与参考项目 Product 共用同一个 token；不要写进仓库） |
-| 源码仓库 | https://github.com/autotoolai/claude-unlimited（公开仓库，MIT 许可，`master` 分支；Pages 本身不依赖它，只作备份与协作）。**本机到 `github.com:443` 需走代理（`HTTP(S)_PROXY=http://127.0.0.1:7897`），直连会超时** |
+| 源码仓库 | https://github.com/ai-autotool/claude-unlimited（公开仓库，MIT 许可，`master` 分支；Pages 本身不依赖它，只作备份与协作）。**本机到 `github.com:443` 需走代理（`HTTP(S)_PROXY=http://127.0.0.1:7897`），直连会超时** |
 | 部署前门禁 | `npm run build` 内含 `check_dist.mjs`（SSR 结构断言）+ `verify`（逐页验收断言） |
 | 类型检查 | `npm run typecheck`（即 `vue-tsc --noEmit`）现状 24 条，**全部来自 node_modules 里的 `.vue` 导入**（VitePress 自带组件缺类型声明），本站源码 0 条 |
 
@@ -245,7 +245,7 @@ pwsh -File scripts/deploy_claude_unlimited_site.ps1 -Branch preview -SkipNotify
 2. `cd site && npm run build`：`check_dist.mjs` 结构门禁不过就不要继续；再 `npm run verify` 跑逐页验收断言（SEO / 组件 / 链接）。
 3. `pwsh -File scripts/deploy_claude_unlimited_site.ps1 -SkipNotify`（需要 `CLOUDFLARE_API_TOKEN`）。
 4. 线上核对：`curl -sI https://claude-unlimited.aiautotools.com/guide | grep -i location` 看是否 308 到无后缀；首页看 `grep -o 'data-cta="[a-z_]*"'`；404 看 title / robots noindex。
-5. 提交并推送源码仓库（`git push`；本机到 `github.com:443` 需走代理，失败时换 SSH 传输，`gh api repos/autotoolai/claude-unlimited/commits/master` 可查远端状态）。
+5. 提交并推送源码仓库（`git push`；本机到 `github.com:443` 需走代理，失败时换 SSH 传输，`gh api repos/ai-autotool/claude-unlimited/commits/master` 可查远端状态）。
 
 ## 已知问题
 

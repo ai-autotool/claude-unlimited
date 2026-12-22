@@ -1,8 +1,8 @@
 # 贡献指南
 
-本仓库是「Claude 无限卡」的官方文档、接入教程与知识库，并公开官网前端以便核对站上文案与数字。网关与计费不开源。两种贡献都欢迎，但流程不同。
+本仓库是 Claude Unlimited 的文档、接入教程与知识库，并公开文档站前端以便核对站上文案。网关与计费不开源。两种贡献都欢迎，但流程不同。
 
-**先明确一件事**：这里只讨论文档与源码。购买、兑换、额度、退款、售后走[官网](https://claude-unlimited.aiautotools.com)右下角的在线助手，不要在 issue 里提单。商业服务的消费争议也不适用本仓库的[行为准则](CODE_OF_CONDUCT.md)。
+**先明确一件事**：这里只讨论文档与源码。账号、额度、服务开通等非文档问题走[官网](https://claude-unlimited.aiautotools.com)，不要在 issue 里提单。商业服务争议不适用本仓库的[行为准则](CODE_OF_CONDUCT.md)。
 
 ## 两种贡献
 
@@ -56,7 +56,7 @@ npm run check:toc -- --slug=<slug>     # 新文章必跑
 Node 20 与 Python 3.12（构建链里有 Python 门禁）。
 
 ```bash
-git clone https://github.com/autotoolai/claude-unlimited.git
+git clone https://github.com/ai-autotool/claude-unlimited.git
 cd claude-unlimited/site
 npm ci
 npm run dev:site    # 端口 41800

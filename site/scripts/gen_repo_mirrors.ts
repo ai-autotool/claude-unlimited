@@ -3,7 +3,7 @@
  *
  * 为什么必须有：GitHub 不读我们的 sitemap，它只索引「仓库里的文件页」与 README 页。
  * 仓库根原本没有任何教程/知识库目录，爬虫在 GitHub 树里找不到可索引的内容页，
- * 所以 `site:github.com/autotoolai/claude-unlimited` 只命中 /security 与一张图。
+ * 所以 `site:github.com/ai-autotool/claude-unlimited` 只命中 /security 与一张图。
  * 把正文放到仓库根的语义目录里，GitHub 才有可能把这些 md 收进索引。
  *
  * 单一真源：site/public/** 的 md 副本（由 gen_md_mirrors.ts 从 config/ 与 docs/ 生成）。

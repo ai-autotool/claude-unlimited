@@ -17,7 +17,7 @@ head:
 
 # Claude Code MCP 怎么配：命令、scope 与避坑
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-mcp-config](https://claude-unlimited.aiautotools.com/knowledge/claude-code-mcp-config) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-mcp-config](https://claude-unlimited.aiautotools.com/knowledge/claude-code-mcp-config) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：MCP 是给 Claude Code 装外部工具的插头，用 `claude mcp add` 一条命令接上一个服务器。真正会卡住新手的是 3 件事：scope 选哪个、Windows 上要不要 `cmd /c` 包装、以及别装早已归档的官方参考包（官方在维护的参考实现只剩 7 个：Everything、Fetch、Filesystem、Git、Memory、Sequential Thinking、Time）。装 4 到 6 个够用，每个都要有明确用途；本机只连 1 个服务器（Playwright）时开场开销就有 3 万多 token，其中一大块来自工具 schema。
 

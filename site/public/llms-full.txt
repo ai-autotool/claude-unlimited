@@ -17,7 +17,7 @@ Claude 无限卡是独立运营的第三方 API 网关：订阅期内调用 Clau
 - [退款规则](https://claude-unlimited.aiautotools.com/pricing): 激活 1 小时内不满意可全额退；售后申请窗口 7 天
 - [购买入口](https://catfk.com/shop/2Z0CEP7C): 第三方发卡站，下单后自动发货卡密
 - [配置工具 CC Switch](https://ccswitch.io/): 支持一键导入与链路检测
-- [源码与文档](https://github.com/autotoolai/claude-unlimited): 本站 VitePress 源码公开，MIT 许可；官网是唯一官方入口
+- [源码与文档](https://github.com/ai-autotool/claude-unlimited): 本站 VitePress 源码公开，MIT 许可；官网是唯一官方入口
 - [人工客服](https://claude-unlimited.aiautotools.com/contact): QQ 群 1128031797（完整二维码见 https://claude-unlimited.aiautotools.com/contact 。也可点右下角在线助手 →「联系客服」扫码或一键复制；进群请说明来意）
 - [管理后台](https://rsxermu666.cn/): rsxermu666.cn 是 Claude 无限卡官方管理后台与 API 网关。功能介绍页：https://claude-unlimited.aiautotools.com/console 。主域名不可达时切换备用域名，API Key 无需更换
 - [Token 代理](https://claude-unlimited.aiautotools.com/agency): 无押金起步，客户复购稳定，适合长期副业；提供基础 Agent 用法教学答疑；申请进 QQ 群备注「代理」

@@ -17,7 +17,7 @@ head:
 
 # Claude Code 计划模式怎么用：四种权限模式的区别
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-plan-mode](https://claude-unlimited.aiautotools.com/knowledge/claude-code-plan-mode) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-plan-mode](https://claude-unlimited.aiautotools.com/knowledge/claude-code-plan-mode) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：计划模式（Plan Mode）让 Claude 只读不写，先调查并给出方案，等你确认后才动手。它解决的是「我怎么知道它要干什么」，与「它能不能执行命令」（权限模式）是两件独立的事——Claude Code 共 6 种权限模式（default、acceptEdits、plan、auto、dontAsk、bypassPermissions），plan 只是其中 1 种。3 种进入方式：会话内按 Shift+Tab 循环、输入 /plan、启动时带 claude --permission-mode plan。
 

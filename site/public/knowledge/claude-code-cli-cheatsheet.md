@@ -17,7 +17,7 @@ head:
 
 # Claude Code 命令与参数速查：会话内和命令行
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-cli-cheatsheet](https://claude-unlimited.aiautotools.com/knowledge/claude-code-cli-cheatsheet) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-cli-cheatsheet](https://claude-unlimited.aiautotools.com/knowledge/claude-code-cli-cheatsheet) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：日常用 `claude` 进交互，会话内靠 `/init`、`/compact`、`/model`、`/status`、`/context` 这几个斜杠命令；脚本和 CI 用 `claude -p` 配 `--allowedTools` 预授权、`--max-turns` 限轮次、`--output-format json` 取结构化输出。会话内常用的斜杠命令有 10 个左右（`/init`、`/compact`、`/clear`、`/model`、`/cost`、`/status`、`/permissions`、`/mcp`、`/review`、`/doctor`），完整清单用 `/help` 查。命令行子命令有 30 多个（`claude update`、`claude auth login`、`claude mcp`、`claude doctor`、`claude setup-token`、`claude agents`、`claude import` 等），完整参数用 `claude --help` 查。
 

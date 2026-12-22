@@ -56,7 +56,8 @@ function repoPath(abs: string): string {
  */
 const README_BAN_PATTERNS: { re: RegExp; why: string }[] = [
   { re: /catfk\.com/i, why: '发卡站购买链不得出现在 README' },
-  { re: /\[购买\]\(/, why: '不得在 README 放「购买」链（请链到官网定价页）' },
+  { re: /\[购买\]\(/, why: '不得在 README 放「购买」链' },
+  { re: /立即购买/, why: '不得在 README 出现「立即购买」话术' },
   { re: /QQ\s*交流群/, why: '售后群号/话术放官网联系页，不进 README' },
   { re: /1128031797/, why: 'QQ 群号不得出现在 README' },
   { re: /qq-group-qr/i, why: 'QQ 二维码不得出现在 README' },
@@ -111,8 +112,13 @@ function knowledgeBlock(): string {
   for (const k of items) {
     const mirror = `${REPO_MIRROR_DIRS.knowledge}/${k.slug}.md`
     const src = repoPath(join(SITE, 'docs', 'knowledge', `${k.slug}.md`))
+    // 仓面摘要脱敏：管理后台域名等只留官网，不改 config 原文
+    const summary = (k.summary || k.desc).replace(
+      /\s*rsxermu666\.cn\s*/gi,
+      '',
+    )
     parts.push(
-      `| [${k.title}](${siteUrl(`/knowledge/${k.slug}`)}) | ${k.summary || k.desc} | [\`${mirror}\`](${mirror}) · [源码](${src}) |`,
+      `| [${k.title}](${siteUrl(`/knowledge/${k.slug}`)}) | ${summary} | [\`${mirror}\`](${mirror}) · [源码](${src}) |`,
     )
   }
   return parts.join('\n')
@@ -129,14 +135,23 @@ function answerLead(a: string): string {
   return out
 }
 
-/** README 只收用法/边界类精选；退款、有效期起算等强购买决策放官网 FAQ */
-const README_FAQ_EXCLUDE = new Set(['cat-product-refund', 'cat-product-period'])
+/**
+ * README 只收技术/用法类精选。
+ * 退款、有效期、套餐选型、「另买一张卡」等交易决策全文留在官网 FAQ，避免仓面像广告落地页。
+ */
+const README_FAQ_EXCLUDE = new Set([
+  'cat-product-refund',
+  'cat-product-period',
+  'cat-product-price',
+  'cat-product-opus-fable-card',
+  'cat-product-client-unlimited',
+])
 
 function faqBlock(): string {
   const items = faqItems.filter((f) => f.featured && !README_FAQ_EXCLUDE.has(f.id))
   if (!items.length) return '（还没有标记精选问题）'
   const parts: string[] = [
-    `用法与边界相关的几个；完整 FAQ（含退款与有效期）见[官网常见问题](${siteUrl('/faq')})。`,
+    `用法与边界相关的几个；完整 FAQ 见[官网常见问题](${siteUrl('/faq')})。`,
   ]
   for (const f of items) {
     parts.push('')
@@ -150,12 +165,12 @@ function faqBlock(): string {
   return parts.join('\n')
 }
 
-/** 不定价、不卖货：只导流到官网定价页 */
+/** 不定价、不卖货：仓面不挂价目与购买 CTA，细则只指向官网总入口 */
 function plansBlock(): string {
   return [
-    '档位、价格与退款规则以官网为准，本仓库不维护价目表。',
+    '计费方式、服务范围与售后规则以官网为准；本仓库不维护价目表，也不受理交易类咨询。',
     '',
-    `→ [官网 · 套餐定价](${siteUrl('/pricing')})`,
+    `→ [官网](${siteUrl('/')})`,
   ].join('\n')
 }
 
@@ -191,9 +206,9 @@ function tocBlock(src: string): string {
  */
 function seoBlock(): string {
   return [
-    `本仓库是 [Claude 无限卡](${siteUrl('/')}) 官网的公开源码：VitePress 站点、接入教程与 Claude Code / 桌面版知识库正文。`,
+    `本仓库是 [Claude Unlimited](${siteUrl('/')}) 文档站的公开源码：VitePress 站点、接入教程与 Claude Code / 桌面版知识库正文。`,
     '',
-    '网关与计费不开源。套餐、购买与售后请走官网；本仓 issue 只处理文档与源码问题。',
+    '网关与计费实现不开源。本仓 issue / discussion 只处理文档与源码问题；服务开通与支持请走官网。',
   ].join('\n')
 }
 

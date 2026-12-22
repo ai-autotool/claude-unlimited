@@ -16,10 +16,10 @@ OAuth 令牌（`gho_`）默认只带 `gist` / `read:org` / `repo`，推 workflow
 **已验证可用的路子**（2026-10-21 实测）：
 
 1. `futianren` 的 `ghp_` PAT 带 `workflow` scope。
-2. 但它默认不是本仓库的协作者，直接推会被拒：`Permission to autotoolai/claude-unlimited.git denied to futianren`。先用 `autotoolai` 的令牌把它加进来 —— 组织仓库对组织外账号是**发邀请**，要用 `futianren` 自己的身份接受：
+2. 但它默认不是本仓库的协作者，直接推会被拒：`Permission to ai-autotool/claude-unlimited.git denied to futianren`。先用 `autotoolai` 的令牌把它加进来 —— 组织仓库对组织外账号是**发邀请**，要用 `futianren` 自己的身份接受：
 
    ```bash
-   gh api -X PUT repos/autotoolai/claude-unlimited/collaborators/futianren -f permission=push
+   gh api -X PUT repos/ai-autotool/claude-unlimited/collaborators/futianren -f permission=push
    gh auth switch -u futianren
    gh api -X PATCH user/repository_invitations/<id>   # 接受邀请，权限才生效
    gh auth switch -u autotoolai

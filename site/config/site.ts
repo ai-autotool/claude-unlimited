@@ -213,9 +213,9 @@ export const siteConfig: SiteConfig = {
   notice: '支付后分钟级自动发货卡密，不排队、不人工审核。',
 
   sourceRepo: {
-    owner: 'autotoolai',
+    owner: 'ai-autotool',
     repo: 'claude-unlimited',
-    url: 'https://github.com/autotoolai/claude-unlimited',
+    url: 'https://github.com/ai-autotool/claude-unlimited',
   },
 }
 

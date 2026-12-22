@@ -17,7 +17,7 @@ head:
 
 # Claude 桌面版在国内怎么用：注册、网络与登录
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-desktop-china-usage](https://claude-unlimited.aiautotools.com/knowledge/claude-desktop-china-usage) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-desktop-china-usage](https://claude-unlimited.aiautotools.com/knowledge/claude-desktop-china-usage) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：官方支持地区清单里没有中国大陆，184 个支持地区中包含台湾、新加坡、日本、韩国，不含内地与港澳，所以「注册官方账号」这条路在国内走不通。但桌面版客户端本身可以正常下载安装，改用 API Key 加本地路由的方式配置之后，不登录官方账号也能正常使用对话和 Claude Code。
 

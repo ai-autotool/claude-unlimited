@@ -16,7 +16,7 @@ head:
 
 # Opus 5.5 做视频教程：Remotion 出第一条 MP4
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-make-video](https://claude-unlimited.aiautotools.com/knowledge/claude-code-make-video) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-make-video](https://claude-unlimited.aiautotools.com/knowledge/claude-code-make-video) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：最近刷屏的「Opus 5.5 一句话出视频」，不是它学会了拍视频，而是它用代码把画面画出来，再用 Remotion 逐帧渲染成 MP4。框架用 Remotion（用 React 写视频），让 Claude Code 先把项目骨架建好、把 Remotion 官方技能装上，然后你用中文描述需求、它生成代码、你在预览里看效果、最后一条命令导出。全程八步，第一次大概半小时。工具装好见[使用教程](/guide)，本文不重复接入步骤。多个开源技能的分工对比见 [用代码做视频：四个开源技能怎么选](/knowledge/code-video-skills-guide)。
 

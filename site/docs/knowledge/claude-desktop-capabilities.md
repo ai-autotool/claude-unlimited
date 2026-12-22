@@ -16,7 +16,7 @@ head:
 
 # Claude 桌面版能做什么：功能、免费额度与和终端版区别
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-desktop-capabilities](https://claude-unlimited.aiautotools.com/knowledge/claude-desktop-capabilities) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-desktop-capabilities](https://claude-unlimited.aiautotools.com/knowledge/claude-desktop-capabilities) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：桌面版是 3 块功能装在一个客户端里——对话、Claude Code、Cowork。按官方计划表，免费版只有对话，Claude Code 和 Cowork 都要付费计划起步。它和终端版 Claude Code 是同一个 agent 的两种外壳：桌面版补上图形界面、文件预览和桌面级工作，终端版在脚本、CI 和长任务上更顺手。
 

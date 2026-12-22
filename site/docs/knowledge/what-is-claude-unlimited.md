@@ -16,7 +16,7 @@ head:
 
 # Claude 无限卡是什么：订阅期内不按 token 计费
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/what-is-claude-unlimited](https://claude-unlimited.aiautotools.com/knowledge/what-is-claude-unlimited) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/what-is-claude-unlimited](https://claude-unlimited.aiautotools.com/knowledge/what-is-claude-unlimited) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：Claude 无限卡是独立运营的第三方 API 网关——订阅期内调用 Claude 不按 token 计费。它与 Anthropic 官方无隶属关系；接入时只改 Base URL 与 API Key。文档与介绍在 `claude-unlimited.aiautotools.com`；官方管理后台与 API 网关是 `rsxermu666.cn`，二者同一运营方。
 

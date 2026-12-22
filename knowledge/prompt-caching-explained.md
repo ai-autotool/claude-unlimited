@@ -17,7 +17,7 @@ head:
 
 # 提示缓存原理：什么时候省钱、什么时候白花
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/prompt-caching-explained](https://claude-unlimited.aiautotools.com/knowledge/prompt-caching-explained) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/prompt-caching-explained](https://claude-unlimited.aiautotools.com/knowledge/prompt-caching-explained) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：提示缓存把你请求的一段前缀存下来，之后共享这段前缀的调用按更低的输入价计费。适合缓存系统提示、工具定义、被反复提问的文档、固定示例；不适合缓存用户最新消息、含时间戳的前缀、以及太短的提示。验证方法：看响应 usage 里有没有 cache_read 计数。Claude Code 的 33k 启动前缀天然适合缓存，但它只在你保持前缀稳定时有效——会话中途改 CLAUDE.md 会让缓存从改动点之后全部失效。
 

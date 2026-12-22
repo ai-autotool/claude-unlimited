@@ -40,7 +40,7 @@ ChatGPT / Perplexity / 文心 / 豆包 会不会引用 claude-unlimited.aiautoto
 - 引用的 URL（完整路径；不是只看域名）
 - 引用的是首页还是深度页（深度页说明 GEO 生效，首页说明只是品牌认知）
 - 口径是否被改写（模型名 / 价格 / 有效期三样，任一被改写成别的值就是 FAIL）
-- 是否引用了 GitHub 仓库页（`github.com/autotoolai/claude-unlimited`）
+- 是否引用了 GitHub 仓库页（`github.com/ai-autotool/claude-unlimited`）
 
 ## 台账
 
@@ -72,9 +72,9 @@ ChatGPT / Perplexity / 文心 / 豆包 会不会引用 claude-unlimited.aiautoto
 | 渠道 | 问法 | 结果 |
 |---|---|---|
 | 百度 | `claude无限卡` | 第 3 位是官网首页（前面是 claude.com 系与知乎转载） |
-| 百度 | `site:github.com/autotoolai/claude-unlimited` | **0 结果**（「抱歉，未找到相关结果」） |
+| 百度 | `site:github.com/ai-autotool/claude-unlimited` | **0 结果**（「抱歉，未找到相关结果」） |
 | Bing | `"claude无限卡"`（带引号） | 前 10 全是 claude.com / claude.ai / support.claude.com，**官网与 GitHub 都不在** |
-| Bing | `site:github.com/autotoolai/claude-unlimited` | 只 2 条：`/security` 与 `docs/social-preview.png`，**README 与仓库首页未进索引** |
+| Bing | `site:github.com/ai-autotool/claude-unlimited` | 只 2 条：`/security` 与 `docs/social-preview.png`，**README 与仓库首页未进索引** |
 | Bing | `claude无限卡`（不带引号，脚本抓） | 前 10 同上，无我们的页面 |
 
 **怎么读**：GitHub 侧缺的不是「内容量」而是「索引入口 + 实体权重」。

@@ -81,7 +81,7 @@
 
 ## 2026-10-20
 
-- **官网源码公开**：本仓库（`github.com/autotoolai/claude-unlimited`）以 MIT 许可公开，
+- **官网源码公开**：本仓库（`github.com/ai-autotool/claude-unlimited`）以 MIT 许可公开，
   含全部站点源码、22 篇知识库正文与构建门禁。页脚「关于」列新增「源码（GitHub）」入口，
   结构化数据的 Organization.sameAs 与 `llms.txt` 同步指认同一实体，官网与仓库互相可指。
   开源的只有前端展示层：调用通道、额度分发与服务由运营方独立运营，仓库里没有后端代码与密钥。

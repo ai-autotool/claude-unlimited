@@ -16,7 +16,7 @@ head:
 
 # prompt too long 报错怎么处理
 
-> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-prompt-too-long-fix](https://claude-unlimited.aiautotools.com/knowledge/claude-code-prompt-too-long-fix) ｜ 源码与文档：[GitHub 仓库](https://github.com/autotoolai/claude-unlimited)
+> 正式发布地址：[claude-unlimited.aiautotools.com/knowledge/claude-code-prompt-too-long-fix](https://claude-unlimited.aiautotools.com/knowledge/claude-code-prompt-too-long-fix) ｜ 源码与文档：[GitHub 仓库](https://github.com/ai-autotool/claude-unlimited)
 
 > **一句话答案**：先 `/context` 看上下文窗口被什么填满，再 `/compact` 压缩；还是不行就 `/clear` 重开。这是 400 错误，不是网络问题，重试没用。
 
