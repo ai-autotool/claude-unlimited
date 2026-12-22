@@ -1,16 +1,17 @@
 /**
  * 从 config/ 与 docs/ 生成仓库根 README.md 里的清单区块。
  *
- * 为什么生成：README 首屏要靠「可核对的数字」建立信任，但手写的数字必然漂移
- * （项目铁律「数字不许手写进文档」）。知识库精选与总篇数、教程场景、套餐价格、精选 FAQ
- * 全部从单一数据源派生，README 只做呈现。
+ * 为什么生成：知识库精选与总篇数、教程场景、FAQ、定价导流句全部从单一数据源派生，
+ * README 只做呈现（项目铁律「数字不许手写进文档」）。
+ *
+ * 仓面定位：文档 / 源码仓。价格表、发卡站购买链、QQ 客服码不进 README（GitHub AUP §10）。
+ * 官网转化靠链接栏与深链；生成的官网 URL 统一带 UTM。
  *
  * 两种模式：
  *   npm run gen:readme          写入 README.md
  *   npm run check:readme -- --check  只校验，不一致则 exit 1（CI 用）
  *
- * 幂等：只替换哨兵注释之间的内容，手写区永不触碰。哨兵缺失或不成对 → 报错退出，
- * 不自动插入（自动插入会让「忘记加哨兵」这件事静默过去）。
+ * 幂等：只替换哨兵注释之间的内容，手写区永不触碰。哨兵缺失或不成对 → 报错退出。
  *
  * 用法：npx tsx scripts/gen_readme_index.ts [--check]
  */
@@ -23,9 +24,7 @@ import GithubSlugger from 'github-slugger'
 import { siteConfig } from '../config/site'
 import { knowledge, knowledgeCategories } from '../config/knowledge'
 import { faqItems } from '../config/faq'
-import { allTiers } from '../config/plans'
 import { guideSceneCards } from '../config/guide'
-import { homeTags, pricingTags } from '../config/seo_pages'
 import { REPO_MIRROR_DIRS } from './md_link_rules'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -36,9 +35,44 @@ const README = join(REPO, 'README.md')
 const BASE = siteConfig.url.replace(/\/+$/, '')
 const CHECK_ONLY = process.argv.includes('--check')
 
+/** README → 官网归因；各区块共用，避免手写漏参 */
+const UTM = 'utm_source=github&utm_medium=readme&utm_campaign=repo_home'
+
+/** 拼官网绝对 URL，自动带 UTM（已有 query 则追加） */
+function siteUrl(path = ''): string {
+  const p = path.startsWith('/') ? path : path ? `/${path}` : ''
+  const base = `${BASE}${p}`
+  return base.includes('?') ? `${base}&${UTM}` : `${base}?${UTM}`
+}
+
 /** 仓库内相对路径（README 在仓库根，链接要能直接点开） */
 function repoPath(abs: string): string {
   return relative(REPO, abs).split(sep).join('/')
+}
+
+/**
+ * README 禁词：防止再生成/手写回「仓内收银」信号。
+ * 命中则 gen / check 一律失败。
+ */
+const README_BAN_PATTERNS: { re: RegExp; why: string }[] = [
+  { re: /catfk\.com/i, why: '发卡站购买链不得出现在 README' },
+  { re: /\[购买\]\(/, why: '不得在 README 放「购买」链（请链到官网定价页）' },
+  { re: /QQ\s*交流群/, why: '售后群号/话术放官网联系页，不进 README' },
+  { re: /1128031797/, why: 'QQ 群号不得出现在 README' },
+  { re: /qq-group-qr/i, why: 'QQ 二维码不得出现在 README' },
+  { re: /客服微信/, why: '客服微信不得出现在 README / 社区文件' },
+  { re: /^关键词：.*(购买|多少钱|月卡|周卡|续杯)/m, why: '不得堆砌购买意图关键词行' },
+]
+
+function assertReadmeSafe(src: string, label: string): void {
+  const hits: string[] = []
+  for (const { re, why } of README_BAN_PATTERNS) {
+    if (re.test(src)) hits.push(`- ${why}（匹配 ${re}）`)
+  }
+  if (!hits.length) return
+  console.error(`[readme] ${label} 未通过防广告禁词门禁：`)
+  for (const h of hits) console.error(h)
+  process.exit(1)
 }
 
 /* ---------------------------------------------------------------- 区块生成 */
@@ -46,7 +80,7 @@ function repoPath(abs: string): string {
 function guideBlock(): string {
   const cards = guideSceneCards()
   const rows = cards.map((c) => {
-    const url = `${BASE}${c.url}`
+    const url = siteUrl(c.url)
     return `| [${c.title}](${url}) | ${c.desc} | ${c.meta} |`
   })
   return [
@@ -56,12 +90,11 @@ function guideBlock(): string {
     '|---|---|---|',
     ...rows,
     '',
-    `全部路径：[使用教程索引](${BASE}/guide)`,
+    `全部路径：[使用教程索引](${siteUrl('/guide')})`,
   ].join('\n')
 }
 
 function knowledgeBlock(): string {
-  // README 只放精选：完整篇目在官网知识库。featured 未标时按分类各取一篇兜底，避免空表。
   let items = knowledge.filter((k) => k.featured)
   if (!items.length) {
     const cats = [...knowledgeCategories].sort((a, b) => a.order - b.order)
@@ -70,18 +103,16 @@ function knowledgeBlock(): string {
       .filter((k): k is (typeof knowledge)[number] => Boolean(k))
   }
   const parts: string[] = [
-    `精选 ${items.length} 篇（完整 ${knowledge.length} 篇见[Claude 知识库](${BASE}/knowledge)）。官网与仓库是同一份正文。`,
+    `精选 ${items.length} 篇（完整 ${knowledge.length} 篇见[Claude 知识库](${siteUrl('/knowledge')})）。官网与仓库是同一份正文。`,
     '',
     '| 文章 | 一句话 | 仓库源码 |',
     '|---|---|---|',
   ]
   for (const k of items) {
-    // 仓库侧指「仓库副本」（根 knowledge/ 目录），源文件在 site/docs/knowledge/。
-    // 副本由 gen_repo_mirrors 生成，访客点开就是可直接读的正文页。
     const mirror = `${REPO_MIRROR_DIRS.knowledge}/${k.slug}.md`
     const src = repoPath(join(SITE, 'docs', 'knowledge', `${k.slug}.md`))
     parts.push(
-      `| [${k.title}](${BASE}/knowledge/${k.slug}) | ${k.summary || k.desc} | [\`${mirror}\`](${mirror}) · [源码](${src}) |`,
+      `| [${k.title}](${siteUrl(`/knowledge/${k.slug}`)}) | ${k.summary || k.desc} | [\`${mirror}\`](${mirror}) · [源码](${src}) |`,
     )
   }
   return parts.join('\n')
@@ -89,8 +120,7 @@ function knowledgeBlock(): string {
 
 /**
  * 取答案的结论段：按空行切段，取第一段。
- * 第一段以冒号结尾时（结论后面跟着列表，如限速数字），把列表段一并带上——
- * 限速数字对买家是最有说服力的信息，不该在 README 里被砍掉。
+ * 第一段以冒号结尾时，把列表段一并带上。
  */
 function answerLead(a: string): string {
   const parts = a.split('\n\n')
@@ -99,14 +129,17 @@ function answerLead(a: string): string {
   return out
 }
 
+/** README 只收用法/边界类精选；退款、有效期起算等强购买决策放官网 FAQ */
+const README_FAQ_EXCLUDE = new Set(['cat-product-refund', 'cat-product-period'])
+
 function faqBlock(): string {
-  const items = faqItems.filter((f) => f.featured)
+  const items = faqItems.filter((f) => f.featured && !README_FAQ_EXCLUDE.has(f.id))
   if (!items.length) return '（还没有标记精选问题）'
-  const parts: string[] = ['买家最常问的几个，完整 FAQ 见[官网常见问题](%s/faq)。'.replace('%s', BASE)]
+  const parts: string[] = [
+    `用法与边界相关的几个；完整 FAQ（含退款与有效期）见[官网常见问题](${siteUrl('/faq')})。`,
+  ]
   for (const f of items) {
     parts.push('')
-    // 折叠起来：README 首屏不该被 FAQ 撑高。GitHub 会把 details 里的内容也渲染进 DOM，
-    // 爬虫照样能读到问题与答案，所以折叠不影响可检索性。
     parts.push('<details>')
     parts.push(`<summary><strong>${f.q}</strong></summary>`)
     parts.push('')
@@ -117,39 +150,20 @@ function faqBlock(): string {
   return parts.join('\n')
 }
 
+/** 不定价、不卖货：只导流到官网定价页 */
 function plansBlock(): string {
-  const rows: string[] = []
-  for (const { group, tier } of allTiers) {
-    if (tier.status === 'coming-soon') continue
-    const url = tier.shopUrl || `${BASE}/pricing`
-    const orig = tier.original ? ` <s>${tier.original}</s>` : ''
-    rows.push(
-      `| ${group.name} · ${tier.displayName || tier.name} | ${tier.period} | ${tier.price}${orig} | ${tier.badge || ''} | [购买](${url}) |`,
-    )
-  }
   return [
-    '价格与发卡站在售商品同步，官网[套餐定价](%s/pricing)页是最终准价来源。'.replace('%s', BASE),
+    '档位、价格与退款规则以官网为准，本仓库不维护价目表。',
     '',
-    '| 档位 | 有效期 | 价格 | 备注 | 购买 |',
-    '|---|---|---|---|---|',
-    ...rows,
+    `→ [官网 · 套餐定价](${siteUrl('/pricing')})`,
   ].join('\n')
 }
 
-/* ---------------------------------------------------------------- 目录与关键词 */
+/* ---------------------------------------------------------------- 目录与简介 */
 
-/**
- * 抽 README 自身的 H2 标题（哨兵区块之外的手写小节也算）。
- *
- * 为什么要目录：README 有十几个 H2，GitHub 上默认全展开、读者没法跳。
- * 爬虫也拿不到「这个页面有哪些主题」的结构信号。目录锚点用 GitHub 自己的
- * slug 规则生成（github-slugger，与 GitHub 服务端同一份实现），不能手写。
- */
 function readmeH2Titles(src: string): string[] {
   const out: string[] = []
   for (const line of src.split('\n')) {
-    // H2 与 H3 都收：H3（本地开发、文档与贡献）是给贡献者的入口，
-    // 爬虫判断 README 的主题覆盖面时也看得到它们。
     const m = line.match(/^(##|###)\s+(.+?)\s*$/)
     if (!m) continue
     const t = m[2].trim()
@@ -159,11 +173,8 @@ function readmeH2Titles(src: string): string[] {
   return out
 }
 
-/** 目录区块：指向 GitHub 生成的 `user-content-*` 锚点 */
 function tocBlock(src: string): string {
   const titles = readmeH2Titles(src)
-  // 「目录」这个 H2 自己要出现在目录里（读者第一眼能跳回来），
-  // 但不能生成一条指向自己的条目。
   const slugger = new GithubSlugger()
   const selfSlug = slugger.slug('目录')
   const rows = titles
@@ -176,17 +187,13 @@ function tocBlock(src: string): string {
 }
 
 /**
- * 关键词行：品牌词 + 购买意图词，来自 config/seo_pages.ts。
- *
- * 为什么在 README 里放关键词：GitHub 页的抓取动机主要看首屏与 title，
- * 首屏只有品牌名时爬虫判不出主题。词表仍以 config 为唯一真源，不在 README 手写。
+ * 仓库定位短述（技术向）。购买意图 keywords 只留在官网 meta，不进 GitHub README。
  */
 function seoBlock(): string {
-  const words = [...new Set([...homeTags, ...pricingTags])]
   return [
-    `关键词：${words.join(' / ')}`,
+    `本仓库是 [Claude 无限卡](${siteUrl('/')}) 官网的公开源码：VitePress 站点、接入教程与 Claude Code / 桌面版知识库正文。`,
     '',
-    `本仓库是[Claude 无限卡](${BASE})官网的公开仓库：文档、接入教程、Claude Code 与 Claude 桌面版知识库正文，以及 VitePress 站点源码。`,
+    '网关与计费不开源。套餐、购买与售后请走官网；本仓 issue 只处理文档与源码问题。',
   ].join('\n')
 }
 
@@ -227,9 +234,10 @@ if (!existsSync(README)) {
 const original = readFileSync(README, 'utf-8')
 let next = original
 for (const b of BLOCKS) {
-  // 目录区块的源是 README 自身（改区块不影响标题集合），所以每轮都传最新文本
   next = replaceBlock(next, b.key, b.gen(next))
 }
+
+assertReadmeSafe(next, CHECK_ONLY ? '校验稿' : '生成稿')
 
 if (next === original) {
   console.log('[readme] README 与生成结果一致')
@@ -238,7 +246,6 @@ if (next === original) {
 
 if (CHECK_ONLY) {
   console.error('[readme] README 与生成结果不一致。跑 `npm run gen:readme` 更新。')
-  // 打印第一处差异的上下文，便于定位
   const a = original.split('\n')
   const b = next.split('\n')
   for (let i = 0; i < Math.max(a.length, b.length); i++) {
