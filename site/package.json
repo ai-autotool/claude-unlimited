@@ -64,7 +64,7 @@
     "node": ">=20 <25"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "cross-env": "^10.1.0",
     "github-slugger": "^2.0.0",
     "playwright": "^1.65.1",
